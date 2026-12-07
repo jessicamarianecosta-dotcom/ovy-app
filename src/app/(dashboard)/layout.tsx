@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Mic, History, CreditCard, Settings, ShieldCheck, LogOut } from "lucide-react";
+import { Mic, History, CreditCard, Settings, ShieldCheck, LogOut, BookOpen } from "lucide-react";
 import { getCurrentUser } from "@/lib/current-user";
 import { FloatingRecordButton } from "@/components/floating-record-button";
 import { InstallAppBanner } from "@/components/install-app-banner";
@@ -9,6 +9,7 @@ import { signOutAction } from "./actions";
 
 const NAV_ITEMS = [
   { href: "/app", label: "Início", icon: Mic },
+  { href: "/comecar", label: "Como usar", icon: BookOpen },
   { href: "/historico", label: "Histórico", icon: History },
   { href: "/plano", label: "Meu plano", icon: CreditCard },
   { href: "/configuracoes", label: "Configurações", icon: Settings },

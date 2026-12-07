@@ -1,0 +1,43 @@
+name: Build Ovy Chrome Extension
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "extension/**"
+      - ".github/workflows/extension-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip extension folder
+        run: |
+          cd extension
+          zip -r ../ovy-extensao-chrome.zip . -x "*.DS_Store"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ovy-extensao-chrome
+          path: ovy-extensao-chrome.zip
+          retention-days: 90
+
+      # Publica como Release, com um link estável e fixo pra baixar direto
+      # da página "Como usar" do site — sem precisar clonar o repositório.
+      - name: Publish as GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete extension-latest --yes --cleanup-tag || true
+          gh release create extension-latest \
+            ovy-extensao-chrome.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Ovy — Extensão Chrome" \
+            --notes "Build automático a partir do commit ${{ github.sha }}. Extraia o .zip e carregue em chrome://extensions com o Modo do desenvolvedor ativado." \
+            --target "${{ github.sha }}"

@@ -31,7 +31,7 @@ export async function POST() {
     customer: customerId,
     mode: "subscription",
     line_items: [{ price: priceId, quantity: 1 }],
-    success_url: `${appUrl}/plano?checkout=sucesso`,
+    success_url: `${appUrl}/comecar?checkout=sucesso`,
     cancel_url: `${appUrl}/plano?checkout=cancelado`,
     metadata: { userId: user.id },
   });
