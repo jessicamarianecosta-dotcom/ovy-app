@@ -58,6 +58,79 @@ export default function PrivacidadePage() {
           .
         </p>
 
+        <h2
+          id="extensao-chrome"
+          className="mt-10 scroll-mt-24 text-lg font-semibold text-ovy-navy"
+        >
+          7. Extensão do Ovy para Chrome (WhatsApp Web)
+        </h2>
+        <p className="mt-2">
+          Esta seção detalha, especificamente, o que a extensão{" "}
+          <strong>Ovy — Transcrever WhatsApp Web</strong> faz, para que serve
+          cada permissão que ela pede do navegador e como seus dados são
+          tratados quando você a usa.
+        </p>
+
+        <h3 className="mt-5 text-base font-semibold text-ovy-navy">
+          O que a extensão faz
+        </h3>
+        <p className="mt-2">
+          A extensão adiciona um botão de transcrever ao lado de cada
+          mensagem de áudio dentro de web.whatsapp.com. Ao clicar nele, a
+          extensão toca a mensagem automaticamente e grava, só daquele áudio
+          específico, o som que já sai processado da própria aba — ela não
+          lê, acessa ou armazena nenhuma outra informação do seu WhatsApp
+          (contatos, conversas de texto, mídias, etc.).
+        </p>
+
+        <h3 className="mt-5 text-base font-semibold text-ovy-navy">
+          Por que cada permissão é necessária
+        </h3>
+        <ul className="mt-2 list-disc space-y-2 pl-5">
+          <li>
+            <strong>tabCapture</strong> — grava o áudio de saída da aba do
+            WhatsApp Web no momento em que você clica para transcrever uma
+            mensagem específica. É a única forma técnica de capturar esse
+            áudio, já que o WhatsApp Web decodifica o som internamente, sem
+            usar uma tag de áudio comum que a extensão poderia simplesmente
+            ler.
+          </li>
+          <li>
+            <strong>offscreen</strong> — permissão exigida pelo Chrome
+            (Manifest V3) para processar esse áudio gravado fora da página
+            visível, antes de enviá-lo para transcrição.
+          </li>
+          <li>
+            <strong>storage</strong> — guarda, só localmente no seu
+            navegador, a sua chave de API do Ovy, para que a extensão saiba
+            qual conta usar ao transcrever.
+          </li>
+          <li>
+            <strong>Permissão de host (ovy-app.vercel.app)</strong> — permite
+            que a extensão envie o áudio gravado para os servidores do Ovy e
+            receba de volta o texto transcrito.
+          </li>
+        </ul>
+
+        <h3 className="mt-5 text-base font-semibold text-ovy-navy">
+          O que acontece com o áudio capturado
+        </h3>
+        <p className="mt-2">
+          O áudio capturado pela extensão é enviado para o Ovy, transcrito e
+          descartado em seguida — assim como qualquer outro áudio enviado ao
+          Ovy (seção 2 acima), ele não é armazenado de forma permanente. A
+          extensão não grava a tela, o microfone, o histórico de navegação
+          nem o conteúdo de outras abas ou sites: ela só atua dentro de
+          web.whatsapp.com, e só no momento em que você clica para
+          transcrever uma mensagem.
+        </p>
+        <p className="mt-2">
+          A extensão não vende nem compartilha dados com terceiros para fins
+          de publicidade. O único compartilhamento é com os próprios
+          servidores do Ovy, para gerar a transcrição — sujeito às mesmas
+          regras do restante desta política.
+        </p>
+
         <Link href="/" className="mt-10 inline-block text-sm font-medium text-ovy-navy underline">
           Voltar para a página inicial
         </Link>
