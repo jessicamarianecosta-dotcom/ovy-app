@@ -6,7 +6,7 @@ export function startOfNextMonth(from: Date = new Date()): Date {
 // src/lib/settings.ts) e como fallback caso o banco ainda não tenha sido
 // inicializado. O valor que realmente vale em runtime é o de app_settings,
 // editável pelo admin em /admin.
-export const FREE_PLAN_MINUTES = 30;
+export const FREE_PLAN_MINUTES = 20;
 export const PRO_PLAN_MINUTES = 500;
 export const PRO_PLAN_PRICE_BRL = 17;
 export const MAX_TRANSCRIPTION_SECONDS = 2 * 60;
