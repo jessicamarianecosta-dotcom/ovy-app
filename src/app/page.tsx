@@ -1,455 +1,523 @@
 import Link from "next/link";
-import {
-  Mic,
-  Upload,
-  Pencil,
-  Check,
-  ShieldCheck,
-  History,
-  Smartphone,
-  Languages,
-  FileText,
-  FileDown,
-  GraduationCap,
-  Users,
-  Mic2,
-  Briefcase,
-  Lightbulb,
-  NotebookPen,
-  PlayCircle,
-} from "lucide-react";
-import { SiteHeader } from "@/components/landing/site-header";
-import { SiteFooter } from "@/components/landing/site-footer";
-import { InfoTooltip } from "@/components/info-tooltip";
-import { ProductMockup, Waveform } from "@/components/landing/product-mockup";
-import { EditorMockup } from "@/components/landing/editor-mockup";
-import { FaqAccordion } from "@/components/landing/faq-accordion";
-import { MAX_TRANSCRIPTION_SECONDS } from "@/lib/billing-cycle";
 import { getSettings } from "@/lib/settings";
+import { EXTRA_PACKS } from "@/lib/billing-cycle";
+import { WhatsappLandingScript } from "@/components/landing/whatsapp-landing-script";
+import "./whatsapp-landing.css";
 
-const FEATURES = [
-  { icon: Mic, title: "Gravação pelo microfone", description: "Grave direto pelo navegador, sem instalar nada." },
-  { icon: Upload, title: "Importação de áudio", description: "Envie arquivos nos formatos mais comuns." },
-  { icon: FileText, title: "Transcrição automática", description: "Áudio vira texto em poucos instantes." },
-  { icon: Pencil, title: "Fiel e organizada", description: "Escolha entre o texto literal ou revisado." },
-  { icon: Languages, title: "Idioma automático", description: "Detecta o idioma falado, com seleção manual." },
-  { icon: NotebookPen, title: "Editor de texto", description: "Revise e ajuste o resultado antes de usar." },
-  { icon: FileDown, title: "Exportação em PDF", description: "Baixe sua transcrição pronta para compartilhar." },
-  { icon: FileDown, title: "Exportação em Word", description: "Edite depois no seu editor de texto favorito." },
-  { icon: History, title: "Histórico", description: "Encontre qualquer transcrição salva quando precisar." },
-  { icon: Smartphone, title: "Sincronização", description: "Acesse suas transcrições em qualquer dispositivo." },
-];
-
-const USE_CASES = [
-  { icon: GraduationCap, title: "Estudos", description: "Transforme gravações de aulas em textos para revisar." },
-  { icon: Users, title: "Reuniões", description: "Registre as decisões e os próximos passos discutidos." },
-  { icon: Mic2, title: "Entrevistas", description: "Transforme conversas gravadas em documentos de texto." },
-  { icon: Briefcase, title: "Trabalho", description: "Organize instruções e informações faladas no dia a dia." },
-  { icon: Lightbulb, title: "Criação de conteúdo", description: "Transforme ideias faladas em roteiros e textos." },
-  { icon: NotebookPen, title: "Uso pessoal", description: "Registre pensamentos e anotações rápidas por voz." },
-];
-
-function buildFaqItems(freePlanMinutes: number) {
-  return [
-  {
-    question: "O que é o Ovy?",
-    answer:
-      "Ovy é uma plataforma que transforma áudios em textos editáveis, organizados e prontos para usar, direto do navegador.",
-  },
-  {
-    question: "Como funciona a transcrição?",
-    answer:
-      "Você envia ou grava um áudio, o Ovy processa o conteúdo e devolve o texto em poucos instantes, nas versões fiel e organizada.",
-  },
-  {
-    question: "Posso enviar arquivos de áudio?",
-    answer: "Sim. Você pode enviar um arquivo de áudio já gravado diretamente pela interface do Ovy.",
-  },
-  {
-    question: "Posso gravar diretamente pelo aplicativo?",
-    answer: "Sim. Existe um botão de gravação que usa o microfone do seu dispositivo.",
-  },
-  {
-    question: "Qual é a duração máxima de cada áudio?",
-    answer: `Cada transcrição aceita áudios de até ${Math.round(
-      MAX_TRANSCRIPTION_SECONDS / 60
-    )} minutos.`,
-  },
-  {
-    question: "Quais formatos são aceitos?",
-    answer: "Os formatos de áudio mais comuns, como MP3, M4A, WAV e WEBM.",
-  },
-  {
-    question: "Posso editar o texto transcrito?",
-    answer: "Sim. Depois de transcrito, o texto fica em um editor onde você pode revisar e ajustar livremente.",
-  },
-  {
-    question: "Qual é a diferença entre transcrição fiel e organizada?",
-    answer:
-      "A fiel mantém exatamente o que foi falado, incluindo repetições. A organizada corrige pontuação e remove repetições desnecessárias, preservando o sentido.",
-  },
-  {
-    question: "Posso exportar para Word e PDF?",
-    answer: "Sim, as duas versões do texto podem ser exportadas em PDF ou Word.",
-  },
-  {
-    question: "Minhas transcrições ficam salvas?",
-    answer: "Sim, ao salvar uma transcrição ela entra no seu histórico pessoal, vinculado à sua conta.",
-  },
-  {
-    question: "Posso acessar de outros dispositivos?",
-    answer: "Sim. Basta entrar com a mesma conta em qualquer dispositivo para ver seu histórico.",
-  },
-  {
-    question: "Como funcionam os minutos gratuitos?",
-    answer: `O plano gratuito inclui ${freePlanMinutes} minutos de transcrição por mês, renovados automaticamente a cada ciclo.`,
-  },
-  {
-    question: "Posso comprar minutos adicionais?",
-    answer: "Pacotes extras de minutos estarão disponíveis para quem precisar de mais do que o plano oferece.",
-  },
-  {
-    question: "Posso cancelar meu plano?",
-    answer: "Sim, a assinatura do plano Pro pode ser cancelada a qualquer momento, sem multa.",
-  },
-  ];
+function priceBRL(value: number) {
+  return value % 1 === 0 ? String(value) : value.toFixed(2).replace(".", ",");
 }
 
 export default async function LandingPage() {
   const settings = await getSettings();
-  const faqItems = buildFaqItems(settings.freePlanMinutes);
-  return (
-    <div className="flex-1 bg-white">
-      <SiteHeader />
+  const cheapestPack = EXTRA_PACKS[0];
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 85% 10%, rgba(139,92,246,0.08), transparent), radial-gradient(40% 40% at 10% 0%, rgba(17,27,54,0.05), transparent)",
-          }}
-        />
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:items-center md:py-28">
-          <div>
-            <h1 className="text-4xl font-bold tracking-tight text-ovy-navy sm:text-5xl">
-              Sua voz merece virar texto.
+  return (
+    <div id="wl-root" className="wl">
+      <WhatsappLandingScript />
+
+      <header id="wlHeader" className="on-dark">
+        <div className="wrap">
+          <Link href="/" className="wl-logo">
+            O
+            <span className="wave">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            vy
+          </Link>
+          <nav className="links">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#precos">Preços</a>
+            <a href="#faq">Perguntas</a>
+          </nav>
+          <Link href="/entrar" className="btn btn-primary" style={{ padding: "10px 20px", fontSize: 14 }}>
+            Testar grátis
+          </Link>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="wrap">
+          <div data-reveal>
+            <span className="eyebrow" style={{ color: "#c4b5fd" }}>
+              Feito para o WhatsApp
+            </span>
+            <h1 style={{ marginTop: 16 }}>
+              Pare de ouvir
+              <br />
+              <em>áudio do WhatsApp.</em>
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-gray-600">
-              Transforme áudios em textos organizados, editáveis e prontos
-              para usar. Sem perder tempo digitando.
+            <p className="lead">
+              Transcreva qualquer áudio do WhatsApp em texto — direto no WhatsApp Web, pelo
+              computador, ou compartilhando o áudio do seu celular. Rápido, e preciso em número,
+              valor e chave Pix, onde a transcrição nativa ainda falha.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/entrar"
-                className="rounded-full bg-ovy-navy px-6 py-3 text-sm font-medium text-white transition hover:bg-violet-600"
-              >
-                Começar gratuitamente
+            <div className="ctas">
+              <Link href="/entrar" className="btn btn-primary">
+                Testar grátis
               </Link>
-              <a
-                href="#demonstracao"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 text-sm font-medium text-ovy-navy hover:border-violet-400"
-              >
-                <PlayCircle className="h-4 w-4" />
+              <a href="#como-funciona" className="btn btn-ghost">
                 Ver como funciona
               </a>
             </div>
-            <p className="mt-4 text-sm text-gray-500">
-              {settings.freePlanMinutes} minutos gratuitos por mês. Sem cartão de crédito.
+            <div className="trust">
+              <span className="dot"></span> {settings.freePlanMinutes} minutos grátis por mês ·
+              sem cartão de crédito
+            </div>
+          </div>
+
+          <div data-reveal style={{ transitionDelay: ".15s" }}>
+            <div className="phone" id="phoneMock">
+              <div className="bar"></div>
+              <div className="share-flow">
+                <div className="share-row">
+                  <span className="wa-icon">🎙️</span>
+                  <span>Áudio recebido no WhatsApp</span>
+                  <span className="share-arrow">→</span>
+                  <span className="ovy-chip">Ovy</span>
+                </div>
+                <div className="result-card" id="resultBubble">
+                  <div className="result-head">
+                    <span className="chk-dot"></span>Transcrição pronta
+                  </div>
+                  <div className="result-text">
+                    <span id="typedText"></span>
+                    <span className="typecursor"></span>
+                  </div>
+                  <div className="result-actions">
+                    <div className="raction primary">Copiar texto</div>
+                    <div className="raction">Abrir no Ovy</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="stats">
+        <div className="wrap">
+          <div className="stat" data-reveal>
+            <div className="num">
+              <span className="counter" data-target="80">
+                0
+              </span>
+              <span className="accent">%</span>
+            </div>
+            <p>dos brasileiros no WhatsApp mandam mensagens de áudio</p>
+          </div>
+          <div className="stat" data-reveal style={{ transitionDelay: ".1s" }}>
+            <div className="num">
+              <span className="counter" data-target="82">
+                0
+              </span>
+              <span className="accent">%</span>
+            </div>
+            <p>já falaram com alguma empresa por lá</p>
+          </div>
+          <div className="stat" data-reveal style={{ transitionDelay: ".2s" }}>
+            <div className="num">
+              1<span className="accent">º</span>
+            </div>
+            <p>o Brasil é o país que mais envia áudios no mundo</p>
+          </div>
+        </div>
+        <span className="source">Fonte: pesquisa Opinion Box, 2025</span>
+      </section>
+
+      <section className="problem section" id="problema">
+        <div className="wrap">
+          <div className="head" data-reveal>
+            <span className="eyebrow">O nativo promete, mas falha</span>
+            <h2 style={{ marginTop: 12 }}>A transcrição do WhatsApp ainda deixa buraco</h2>
+            <p className="sub">
+              A Meta vem liberando aos poucos — mas pra quem atende cliente, isso ainda não
+              resolve.
             </p>
           </div>
-
-          <div className="flex justify-center md:justify-end">
-            <ProductMockup />
-          </div>
-        </div>
-      </section>
-
-      {/* Demonstração */}
-      <section id="demonstracao" className="border-t border-gray-100 bg-ovy-surface py-20">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h2 className="text-3xl font-semibold text-ovy-navy">
-            Do áudio ao texto em poucos instantes.
-          </h2>
-          <p className="mt-3 text-gray-600">
-            Envie, acompanhe o processamento e receba sua transcrição pronta para editar.
-          </p>
-
-          <div className="mx-auto mt-10 aspect-video w-full max-w-3xl overflow-hidden rounded-2xl border border-gray-200 bg-white">
-            <div className="flex h-full flex-col items-center justify-center gap-4 text-gray-400">
-              <Waveform className="h-10" />
-              <p className="text-sm">Vídeo de demonstração em breve</p>
+          <div className="grid-problem" data-reveal-stagger>
+            <div className="card-problem">
+              <div className="icon">🧮</div>
+              <h3>Erra número, nome e chave Pix</h3>
+              <p>Justo o que mais importa quando o áudio é de um cliente fechando pedido.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Duas formas de transcrição */}
-      <section id="como-funciona" className="py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <h2 className="text-center text-3xl font-semibold text-ovy-navy">
-            Você escolhe como quer receber seu texto.
-          </h2>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-gray-200 bg-white p-6">
-              <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
-                Transcrição fiel
-              </span>
-              <p className="mt-3 text-sm text-gray-600">
-                Mantém o conteúdo falado, incluindo expressões, repetições e a
-                maneira original de falar.
+            <div className="card-problem">
+              <div className="icon">💻</div>
+              <h3>Não existe no computador</h3>
+              <p>A transcrição nativa só funciona no celular — no WhatsApp Web e Desktop, nada.</p>
+            </div>
+            <div className="card-problem">
+              <div className="icon">🔌</div>
+              <h3>Liberação incompleta</h3>
+              <p>
+                Ainda falta em muitas contas e aparelhos — e já foi relatado sumindo depois de
+                aparecer.
               </p>
-              <div className="mt-4 space-y-2 rounded-xl bg-ovy-surface p-4 text-sm text-gray-700">
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-400">Resultado</p>
-                <p>
-                  &ldquo;Então, eu queria... eu queria conversar sobre o
-                  projeto de amanhã, porque precisamos organizar algumas
-                  coisas.&rdquo;
-                </p>
-              </div>
             </div>
-
-            <div className="rounded-2xl border border-violet-200 bg-white p-6">
-              <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-medium text-violet-700">
-                Transcrição organizada
-              </span>
-              <p className="mt-3 text-sm text-gray-600">
-                Melhora a pontuação, ortografia e remove repetições
-                desnecessárias, preservando o significado.
-              </p>
-              <div className="mt-4 space-y-2 rounded-xl bg-ovy-surface p-4 text-sm text-gray-700">
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-400">Resultado</p>
-                <p>
-                  &ldquo;Quero conversar sobre o projeto de amanhã, pois
-                  precisamos organizar alguns detalhes.&rdquo;
-                </p>
-              </div>
+            <div className="card-problem">
+              <div className="icon">🏪</div>
+              <h3>Instável em conta comercial</h3>
+              <p>No WhatsApp Business, o recurso é reportado como menos confiável.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Como funciona - 3 passos */}
-      <section className="border-t border-gray-100 bg-ovy-surface py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <h2 className="text-center text-3xl font-semibold text-ovy-navy">
-            Simples do começo ao fim.
-          </h2>
-
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {[
-              { step: "01", title: "Envie ou grave", description: "Envie um arquivo de áudio ou grave direto pelo microfone.", icon: Mic },
-              { step: "02", title: "O Ovy transcreve", description: "A transcrição transforma o áudio em texto automaticamente.", icon: FileText },
-              { step: "03", title: "Edite e utilize", description: "Revise, copie, salve ou exporte em PDF ou Word.", icon: Pencil },
-            ].map(({ step, title, description, icon: Icon }) => (
-              <div key={step} className="rounded-2xl border border-gray-200 bg-white p-6">
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold text-violet-500">{step}</span>
-                  <Icon className="h-5 w-5 text-ovy-navy" />
+      <section className="how section" id="como-funciona">
+        <div className="wrap">
+          <div data-reveal>
+            <h2>Funciona no computador e no celular</h2>
+            <p className="sub">Escolha onde você recebe o áudio — o Ovy se adapta.</p>
+            <div className="platform-toggle" role="tablist">
+              <button className="platform-btn active" data-platform="desktop" type="button">
+                💻 No computador
+              </button>
+              <button className="platform-btn" data-platform="mobile" type="button">
+                📱 No celular
+              </button>
+            </div>
+          </div>
+          <div className="how-grid">
+            <div className="platform-panels">
+              <div className="platform-panel active" data-panel="desktop">
+                <div className="steps steps-4" data-reveal-stagger>
+                  <div className="step">
+                    <div className="n">1</div>
+                    <h3>Baixe a extensão</h3>
+                    <p>Baixe o arquivo da extensão e carregue no Chrome — leva menos de um minuto.</p>
+                  </div>
+                  <div className="step">
+                    <div className="n">2</div>
+                    <h3>Conecte sua conta</h3>
+                    <p>
+                      Copie a chave que aparece no seu painel Ovy e cole na extensão. É só uma
+                      vez — ela fica salva.
+                    </p>
+                  </div>
+                  <div className="step">
+                    <div className="n">3</div>
+                    <h3>Clique em &quot;Transcrever&quot;</h3>
+                    <p>Um botão aparece embaixo de cada áudio no WhatsApp Web. Clique só no que importa.</p>
+                  </div>
+                  <div className="step">
+                    <div className="n">4</div>
+                    <h3>Leia, copie ou exporte</h3>
+                    <p>O texto aparece na hora, fica salvo no seu histórico e pode ser exportado em PDF ou Word.</p>
+                  </div>
                 </div>
-                <h3 className="mt-3 font-semibold text-ovy-navy">{title}</h3>
-                <p className="mt-1 text-sm text-gray-600">{description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recursos */}
-      <section id="recursos" className="py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-center text-3xl font-semibold text-ovy-navy">
-            Tudo o que você precisa, sem complicação.
-          </h2>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="rounded-2xl border border-gray-200 bg-white p-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-50">
-                  <Icon className="h-5 w-5 text-violet-600" />
+                <div className="step-note">
+                  <span className="ic">💡</span>
+                  <span>
+                    Se o computador reiniciar ou a extensão perder a conexão, é só abrir o ícone
+                    do Ovy na barra do Chrome e clicar em salvar de novo — leva dois segundos.
+                  </span>
                 </div>
-                <h3 className="mt-3 text-sm font-semibold text-ovy-navy">{title}</h3>
-                <p className="mt-1 text-sm text-gray-500">{description}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Casos de uso */}
-      <section className="border-t border-gray-100 bg-ovy-surface py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-center text-3xl font-semibold text-ovy-navy">
-            Sua rotina pode ser mais simples.
-          </h2>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {USE_CASES.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="rounded-2xl border border-gray-200 bg-white p-5">
-                <Icon className="h-6 w-6 text-violet-500" />
-                <h3 className="mt-3 text-sm font-semibold text-ovy-navy">{title}</h3>
-                <p className="mt-1 text-sm text-gray-500">{description}</p>
+              <div className="platform-panel" data-panel="mobile">
+                <div className="steps">
+                  <div className="step">
+                    <div className="n">1</div>
+                    <h3>Baixe o app e conecte sua conta</h3>
+                    <p>Instale o app Ovy pra Android e entre com a mesma conta do site.</p>
+                  </div>
+                  <div className="step">
+                    <div className="n">2</div>
+                    <h3>Compartilhe o áudio com o Ovy</h3>
+                    <p>No WhatsApp, toque em compartilhar o áudio recebido e escolha o Ovy.</p>
+                  </div>
+                  <div className="step">
+                    <div className="n">3</div>
+                    <h3>Receba o texto na hora</h3>
+                    <p>Copie direto ou abra no app completo pra editar, salvar e exportar.</p>
+                  </div>
+                </div>
               </div>
-            ))}
+            </div>
+            <div className="platform-mockup-area">
+              <div className="platform-mockup active" data-mockup="desktop">
+                <div className="browser-mock" id="browserMock">
+                  <div className="browser-bar">
+                    <span className="dot"></span>
+                    <span className="dot"></span>
+                    <span className="dot"></span>
+                    <div className="url">web.whatsapp.com</div>
+                  </div>
+                  <div className="wa-web">
+                    <div className="wa-msg-audio">
+                      <div className="audio-row">
+                        <span className="play">▶</span>
+                        <span className="wave-static">
+                          <span style={{ height: 6 }}></span>
+                          <span style={{ height: 14 }}></span>
+                          <span style={{ height: 9 }}></span>
+                          <span style={{ height: 18 }}></span>
+                          <span style={{ height: 11 }}></span>
+                          <span style={{ height: 16 }}></span>
+                          <span style={{ height: 7 }}></span>
+                          <span style={{ height: 13 }}></span>
+                        </span>
+                        <span className="dur">0:42</span>
+                      </div>
+                      <div className="transcribe-btn-wrap">
+                        <button className="transcribe-btn" id="transcribeBtn" type="button">
+                          <span className="tb-label">Transcrever</span>
+                        </button>
+                      </div>
+                      <div className="transcribe-result" id="transcribeResult">
+                        <span id="waTypedText"></span>
+                        <span className="typecursor"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="platform-mockup" data-mockup="mobile">
+                <div className="phone" id="phoneMock2">
+                  <div className="bar"></div>
+                  <div className="share-flow">
+                    <div className="share-row">
+                      <span className="wa-icon">🎙️</span>
+                      <span>Áudio recebido no WhatsApp</span>
+                      <span className="share-arrow">→</span>
+                      <span className="ovy-chip">Ovy</span>
+                    </div>
+                    <div className="result-card" id="resultBubble2">
+                      <div className="result-head">
+                        <span className="chk-dot"></span>Transcrição pronta
+                      </div>
+                      <div className="result-text">
+                        <span id="typedText2"></span>
+                        <span className="typecursor"></span>
+                      </div>
+                      <div className="result-actions">
+                        <div className="raction primary">Copiar texto</div>
+                        <div className="raction">Abrir no Ovy</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Experiência do produto */}
-      <section className="py-20">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h2 className="text-3xl font-semibold text-ovy-navy">
-            Edite, copie e exporte com um clique.
-          </h2>
-          <p className="mt-3 text-gray-600">
-            A mesma experiência que você encontra assim que entra no Ovy.
-          </p>
-          <div className="mt-12">
-            <EditorMockup />
+      <section className="showcase section">
+        <div className="wrap">
+          <div data-reveal>
+            <span className="eyebrow">O painel Ovy</span>
+            <h2 style={{ marginTop: 12 }}>Tudo o que você transcreve, organizado</h2>
+            <p className="sub">
+              Além do WhatsApp Web, grave direto pelo navegador ou envie um arquivo — tudo fica
+              no mesmo lugar.
+            </p>
+            <ul className="feature-list">
+              <li>
+                <span className="chk">✓</span> Histórico completo, pesquisável a qualquer hora
+              </li>
+              <li>
+                <span className="chk">✓</span> Exportação em PDF e Word
+              </li>
+              <li>
+                <span className="chk">✓</span> Versão fiel ou organizada do texto
+              </li>
+              <li>
+                <span className="chk">✓</span> Sincroniza entre o computador e o celular, na
+                mesma conta
+              </li>
+            </ul>
+          </div>
+          <div data-reveal style={{ transitionDelay: ".12s" }}>
+            <div className="panel-mock" id="panelMock">
+              <div className="top">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div className="panel-row">
+                <span>Pedido — cliente Marina</span>
+                <span className="badge">Hoje, 14:02</span>
+              </div>
+              <div className="panel-row">
+                <span>Endereço de entrega</span>
+                <span className="badge">Hoje, 11:40</span>
+              </div>
+              <div className="panel-row">
+                <span>Confirmação de pagamento</span>
+                <span className="badge">Ontem</span>
+              </div>
+              <div className="panel-row">
+                <span>Dúvida sobre prazo</span>
+                <span className="badge">Ontem</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Planos */}
-      <section id="planos" className="border-t border-gray-100 bg-ovy-surface py-20">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="text-center text-3xl font-semibold text-ovy-navy">
-            Comece gratuitamente. Evolua quando precisar.
-          </h2>
+      <section className="usecases section" id="casos">
+        <div className="wrap">
+          <div data-reveal>
+            <h2>Pra quem recebe áudio o dia todo</h2>
+          </div>
+          <div className="uc-grid" data-reveal-stagger>
+            <div className="uc-card">
+              <div className="emoji">🛍️</div>
+              <h3>Atendimento e vendas</h3>
+              <p>Pedido, endereço e forma de pagamento sem risco de ouvir errado.</p>
+            </div>
+            <div className="uc-card">
+              <div className="emoji">🧾</div>
+              <h3>Pequeno negócio</h3>
+              <p>Responda clientes mais rápido, mesmo trabalhando no computador.</p>
+            </div>
+            <div className="uc-card">
+              <div className="emoji">🙉</div>
+              <h3>Uso pessoal</h3>
+              <p>Aquele áudio de três minutos vira texto de dez segundos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            <div className="rounded-2xl border border-gray-200 bg-white p-7">
-              <p className="text-sm font-medium text-gray-500">Gratuito</p>
-              <p className="mt-2 text-4xl font-bold text-ovy-navy">R$ 0</p>
-              <ul className="mt-6 space-y-3 text-sm text-gray-600">
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-violet-500" /> {settings.freePlanMinutes} minutos por mês
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-violet-500" /> Transcrição fiel e organizada
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-violet-500" /> Exportação em PDF e Word
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-violet-500" /> Histórico de transcrições
-                </li>
+      <section className="pricing section" id="precos">
+        <div className="wrap">
+          <div data-reveal>
+            <h2>Comece de graça, cresça quando precisar</h2>
+            <p className="sub">Sem fidelidade. Cancele quando quiser.</p>
+          </div>
+          <div className="plans" data-reveal-stagger>
+            <div className="plan">
+              <span className="tag">Grátis</span>
+              <div className="price">R$ 0</div>
+              <ul>
+                <li>✓ {settings.freePlanMinutes} minutos de transcrição por mês</li>
+                <li>✓ Extensão para WhatsApp Web</li>
+                <li>✓ Histórico e editor de texto</li>
               </ul>
-              <Link
-                href="/entrar"
-                className="mt-7 block rounded-full border border-ovy-navy px-4 py-2.5 text-center text-sm font-medium text-ovy-navy hover:bg-ovy-navy hover:text-white"
-              >
-                Começar gratuitamente
+              <Link href="/entrar" className="btn btn-dark">
+                Começar grátis
               </Link>
             </div>
-
-            <div className="rounded-2xl border border-ovy-navy bg-ovy-navy p-7 text-white">
-              <p className="text-sm font-medium text-violet-200">Pro</p>
-              <p className="mt-2 text-4xl font-bold">
-                R$ {settings.proPlanPriceBrl.toFixed(2).replace(".", ",")}
-                <span className="text-base font-medium text-violet-200">/mês</span>
-              </p>
-              <ul className="mt-6 space-y-3 text-sm text-violet-100">
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4" /> {settings.proPlanMinutes} minutos por mês
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4" /> Transcrição fiel e organizada
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4" /> Exportação em PDF e Word
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4" /> Histórico sincronizado{" "}
-                  <InfoTooltip
-                    text="Suas transcrições salvas ficam disponíveis em todos os seus dispositivos. Basta entrar na mesma conta para acessar seu histórico."
-                    iconClassName="text-violet-200 hover:text-white"
-                  />
-                </li>
+            <div className="plan featured">
+              <span className="tag">Pro</span>
+              <div className="price">
+                R$ {priceBRL(settings.proPlanPriceBrl)}
+                <span>/mês</span>
+              </div>
+              <ul>
+                <li>✓ {settings.proPlanMinutes} minutos por mês</li>
+                <li>✓ Tudo do plano grátis</li>
+                <li>✓ Exportar em PDF e Word</li>
+                <li>✓ Suporte prioritário</li>
               </ul>
-              <Link
-                href="/entrar"
-                className="mt-7 block rounded-full bg-white px-4 py-2.5 text-center text-sm font-medium text-ovy-navy hover:bg-violet-100"
-              >
+              <Link href="/entrar" className="btn btn-primary">
                 Assinar Pro
               </Link>
             </div>
-          </div>
-
-          <p className="mt-6 text-center text-sm text-gray-500">
-            Pacotes extras de minutos ficam disponíveis para quem precisar de mais do que o plano oferece.
-          </p>
-        </div>
-      </section>
-
-      {/* Privacidade */}
-      <section className="py-20">
-        <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-center text-3xl font-semibold text-ovy-navy">
-            Seus áudios merecem cuidado.
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {[
-              "Arquivos de áudio são processados temporariamente.",
-              "Áudios são descartados após o processamento, conforme a política de retenção.",
-              "Transcrições ficam salvas de forma privada na sua conta.",
-              "Acesso protegido por autenticação.",
-              "Sincronização segura entre dispositivos.",
-            ].map((text) => (
-              <div key={text} className="flex items-start gap-3 rounded-xl border border-gray-200 p-4">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-violet-500" />
-                <p className="text-sm text-gray-600">{text}</p>
+            <div className="plan">
+              <span className="tag">Pacote avulso</span>
+              <div className="price">
+                A partir de
+                <br />
+                R$ {priceBRL(cheapestPack.priceBRL)}
               </div>
-            ))}
+              <ul>
+                <li>✓ Sem mensalidade</li>
+                <li>✓ Minutos não expiram</li>
+                <li>✓ Ideal pra uso esporádico</li>
+              </ul>
+              <Link href="/entrar" className="btn btn-dark">
+                Ver pacotes
+              </Link>
+            </div>
           </div>
-          <p className="mt-6 text-center text-sm text-gray-500">
-            Veja a{" "}
-            <Link href="/privacidade" className="underline">
-              Política de Privacidade
-            </Link>{" "}
-            e os{" "}
-            <Link href="/termos" className="underline">
-              Termos de Uso
+        </div>
+      </section>
+
+      <section className="faq section" id="faq">
+        <div className="wrap" style={{ maxWidth: 760 }}>
+          <h2>Perguntas frequentes</h2>
+          <div id="faqList">
+            <div className="faq-item">
+              <button className="faq-q" type="button">
+                Funciona no WhatsApp Business também? <span className="plus">+</span>
+              </button>
+              <div className="faq-a">
+                <p>Sim. A extensão funciona em qualquer conta usada no WhatsApp Web, pessoal ou Business.</p>
+              </div>
+            </div>
+            <div className="faq-item">
+              <button className="faq-q" type="button">
+                Preciso instalar algo no celular? <span className="plus">+</span>
+              </button>
+              <div className="faq-a">
+                <p>Não, pra usar no computador. A extensão roda no Chrome, junto com o WhatsApp Web que você já usa.</p>
+              </div>
+            </div>
+            <div className="faq-item">
+              <button className="faq-q" type="button">
+                O áudio fica guardado em algum lugar? <span className="plus">+</span>
+              </button>
+              <div className="faq-a">
+                <p>
+                  Não. O áudio é processado para gerar o texto e descartado em seguida — só a
+                  transcrição fica salva, e apenas se você optar por salvar.
+                </p>
+              </div>
+            </div>
+            <div className="faq-item">
+              <button className="faq-q" type="button">
+                Posso cancelar quando quiser? <span className="plus">+</span>
+              </button>
+              <div className="faq-a">
+                <p>Sim, a qualquer momento, sem multa.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="final">
+        <div className="wrap" data-reveal>
+          <h2>
+            Chega de pausar o que você está fazendo
+            <br />
+            pra ouvir áudio.
+          </h2>
+          <p>Teste o Ovy gratuitamente agora, sem cartão de crédito.</p>
+          <div className="ctas">
+            <Link href="/entrar" className="btn btn-primary">
+              Testar grátis
             </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="border-t border-gray-100 bg-ovy-surface py-20">
-        <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-center text-3xl font-semibold text-ovy-navy">
-            Perguntas frequentes
-          </h2>
-          <div className="mt-10">
-            <FaqAccordion items={faqItems} />
           </div>
         </div>
       </section>
 
-      {/* CTA final */}
-      <section className="bg-ovy-navy py-20">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="text-3xl font-semibold text-white sm:text-4xl">
-            Menos digitação. Mais tempo para o que importa.
-          </h2>
-          <p className="mt-3 text-violet-200">
-            Comece a transformar seus áudios em textos com o Ovy.
-          </p>
-          <Link
-            href="/entrar"
-            className="mt-8 inline-block rounded-full bg-violet-500 px-8 py-3.5 text-sm font-medium text-white hover:bg-violet-400"
-          >
-            Começar gratuitamente
-          </Link>
-          <p className="mt-3 text-sm text-violet-300">Sem cartão de crédito.</p>
+      <footer>
+        <div className="wrap">
+          <div className="wl-logo" style={{ color: "#fff" }}>
+            O
+            <span className="wave">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            vy
+          </div>
+          <div className="flinks">
+            <Link href="/privacidade">Privacidade</Link>
+            <Link href="/termos">Termos</Link>
+            <a href="mailto:contato@ovyapp.com.br">Contato</a>
+          </div>
         </div>
-      </section>
-
-      <SiteFooter />
+      </footer>
     </div>
   );
 }

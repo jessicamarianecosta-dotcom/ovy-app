@@ -18,15 +18,15 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://ovy-app.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "Ovy — Sua voz em texto",
+    default: "Ovy — Pare de ouvir áudio do WhatsApp",
     template: "%s | Ovy",
   },
   description:
-    "Ovy transforma áudios em textos organizados, editáveis e prontos para usar. Grave ou envie um áudio e receba a transcrição fiel ou organizada em poucos instantes.",
+    "Ovy transcreve áudios do WhatsApp em texto — no computador com a extensão pro WhatsApp Web, ou no celular compartilhando o áudio. Rápido e sem cartão de crédito.",
   openGraph: {
-    title: "Ovy — Sua voz em texto",
+    title: "Ovy — Pare de ouvir áudio do WhatsApp",
     description:
-      "Transforme áudios em textos organizados, editáveis e prontos para usar. Menos digitação, mais produtividade.",
+      "Transcreva qualquer áudio do WhatsApp em texto, no computador ou no celular. Menos tempo ouvindo, mais tempo respondendo.",
     url: APP_URL,
     siteName: "Ovy",
     locale: "pt_BR",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ovy — Sua voz em texto",
+    title: "Ovy — Pare de ouvir áudio do WhatsApp",
     description:
-      "Transforme áudios em textos organizados, editáveis e prontos para usar.",
+      "Transcreva qualquer áudio do WhatsApp em texto, no computador ou no celular.",
     images: ["/brand/ovy-logo.png"],
   },
   appleWebApp: {
