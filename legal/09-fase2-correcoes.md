@@ -110,3 +110,26 @@ Pendências em aberto, sem alteração de código: (a) confirmar que o
 toggle foi ativado no mesmo projeto/conta da `GROQ_API_KEY` de produção;
 (b) obter confirmação por escrito do suporte Groq sobre a exceção de
 retenção de 30 dias para abuso/segurança sob ZDR.
+
+## 8. Variáveis de ambiente obsoletas na Vercel — 2026-12-11
+
+- `DEBUG_ROUTE_SECRET`: confirmado por histórico do Git que só era usada por
+  duas rotas de debug já removidas em 21/11/2026 (commit `f4c8174`). Valor
+  rotacionado para um placeholder aleatório inerte e tipo alterado de
+  "Plain Text" para "Sensitive" (a Vercel sinalizava `readable-secret`;
+  deixou de sinalizar após a correção).
+- `REPLICATE_API_TOKEN`: confirmado sem nenhuma referência no código atual
+  (provedor de transcrição trocado para Groq). Valor também rotacionado
+  para um placeholder inerte. A visibilidade dessa variável não pôde ser
+  elevada para "Sensitive" pela ferramenta disponível nesta sessão (ela já
+  existia como "Encrypted"/visibilidade "config", e a API da Vercel exige
+  trocar os dois ao mesmo tempo); valor real já neutralizado, então o risco
+  prático é baixo.
+- `GROQ_API_KEY` não foi tocada em nenhum momento desse processo.
+- **Ação pendente sua**: excluir as duas variáveis definitivamente pelo
+  painel da Vercel (Settings → Environment Variables) — não existe hoje uma
+  ferramenta de exclusão nesta sessão. Se `REPLICATE_API_TOKEN` corresponder
+  a uma chave real ainda ativa em replicate.com, revogue-a lá também (girar
+  o valor na Vercel não revoga o token na Replicate).
+- Nenhum deploy foi disparado; nenhuma rota atual lê essas variáveis, então
+  não há impacto funcional.

@@ -58,6 +58,14 @@ auditoria (correções técnicas aplicadas).
       limiting (Fase 2) reduz abuso automatizado simples, mas não substitui
       proteção de borda (ex.: Vercel Firewall/Bot Management) para tráfego em
       maior escala.
+- [x] **(Finalização)** `DEBUG_ROUTE_SECRET` e `REPLICATE_API_TOKEN`
+      (variáveis de ambiente na Vercel) confirmadas obsoletas e
+      neutralizadas (valor rotacionado para placeholder inerte); exclusão
+      definitiva pelo painel da Vercel é ação pendente do usuário (ver
+      `legal/09-fase2-correcoes.md`, seção 8).
+- [ ] Não há suíte de testes automatizados no projeto — build (`next build`)
+      e lint (`eslint`) cobrem erros de tipo e de código, mas não
+      comportamento; recomendação para depois do lançamento, não bloqueante.
 
 ## Regras para qualquer nova funcionalidade
 

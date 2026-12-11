@@ -8,7 +8,7 @@ Baseada no comportamento real do código (`src/lib/transcribe-service.ts`,
 | Arquivo de áudio enviado | Memória do processo (buffer), nunca gravado em disco/DB | Até o fim da requisição (segundos) | Automática, por não persistir |
 | Texto transcrito (literal + organizado + editado) | Tabela `transcriptions` (Turso) | Até o usuário excluir a transcrição ou a conta | Usuário: botão excluir no histórico (`DELETE /api/transcriptions/[id]`). Conta: sob pedido, em até 30 dias |
 | E-mail, telefone, nome, hash de senha | Tabela `users` | Enquanto a conta existir | Sob pedido de encerramento de conta |
-| Chave de API | Tabela `users.apiKey` (texto plano) | Até ser regenerada ou a conta ser excluída | Regeneração invalida a anterior imediatamente |
+| Chave de API | Tabela `users.apiKeyHash` (hash HMAC-SHA256, não reversível) + `apiKeyLastFour` (últimos 4 caracteres, só para exibição); contas antigas ainda podem ter um resquício em `users.apiKey` (texto plano, somente leitura/fallback, substituído ao regenerar) | Até ser regenerada ou a conta ser excluída | Regeneração grava só o novo hash, limpa o campo legado em texto plano e invalida a anterior imediatamente |
 | Ledger de minutos consumidos | Tabela `minute_ledger` | Mesmo prazo da conta, exceto o necessário para apuração fiscal | — |
 | Dados de cobrança (Stripe) | No Stripe, referenciados por `stripeCustomerId` | Conforme política do Stripe + obrigação fiscal brasileira (em geral 5 anos) | Fora do controle direto do Ovy; seguimos o prazo legal fiscal |
 | Logs de erro de aplicação | Vercel (stdout/console.error) | Conforme retenção padrão da Vercel | Não contém áudio nem texto transcrito — apenas mensagem de erro e status HTTP |
