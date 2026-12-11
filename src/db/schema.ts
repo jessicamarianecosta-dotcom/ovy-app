@@ -138,3 +138,11 @@ export const appSettings = sqliteTable("app_settings", {
     .notNull()
     .$defaultFn(() => new Date()),
 });
+
+// Contador de janela fixa para o rate limiting (ver src/lib/rate-limit.ts).
+// Tabela também criada sob demanda, mesmo padrão de app_settings acima.
+export const rateLimits = sqliteTable("rate_limits", {
+  key: text("key").primaryKey(),
+  windowStart: integer("window_start").notNull(),
+  count: integer("count").notNull(),
+});

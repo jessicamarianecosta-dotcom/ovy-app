@@ -1,6 +1,7 @@
 import "server-only";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
+import { rateLimits } from "@/db/schema";
 
 // Rate limiting por janela fixa, guardado no próprio banco (Turso) — as
 // funções do Vercel são stateless e podem rodar em instâncias/regiões
@@ -42,15 +43,19 @@ export async function checkRateLimit(
   const now = Date.now();
   const windowStart = Math.floor(now / (windowSeconds * 1000)) * (windowSeconds * 1000);
 
-  const row = await db.get<{ window_start: number; count: number }>(
-    sql`SELECT window_start, count FROM rate_limits WHERE key = ${key}`
-  );
+  // Usa o query builder do Drizzle (mesmo padrão comprovado em
+  // src/lib/settings.ts), não SQL cru com db.get(): com o driver libSQL em
+  // uso, db.get() quebrava com "Cannot convert undefined or null to object"
+  // sempre que a busca não encontrava nenhuma linha — ou seja, em toda
+  // primeira chamada para uma key nova (praticamente sempre), derrubando
+  // rate limiting em qualquer rota que o usasse (login e transcrição).
+  const row = await db.query.rateLimits.findFirst({ where: eq(rateLimits.key, key) });
 
-  if (!row || row.window_start !== windowStart) {
-    await db.run(
-      sql`INSERT INTO rate_limits (key, window_start, count) VALUES (${key}, ${windowStart}, 1)
-          ON CONFLICT(key) DO UPDATE SET window_start = ${windowStart}, count = 1`
-    );
+  if (!row || row.windowStart !== windowStart) {
+    await db
+      .insert(rateLimits)
+      .values({ key, windowStart, count: 1 })
+      .onConflictDoUpdate({ target: rateLimits.key, set: { windowStart, count: 1 } });
     return { allowed: true, retryAfterSeconds: 0 };
   }
 
@@ -59,7 +64,10 @@ export async function checkRateLimit(
     return { allowed: false, retryAfterSeconds: Math.max(1, retryAfterSeconds) };
   }
 
-  await db.run(sql`UPDATE rate_limits SET count = count + 1 WHERE key = ${key}`);
+  await db
+    .update(rateLimits)
+    .set({ count: row.count + 1 })
+    .where(eq(rateLimits.key, key));
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
