@@ -21,7 +21,7 @@ function hashApiKey(apiKey: string): string {
 // sem depender de rodar `drizzle-kit push` manualmente contra o Turso de
 // produção — mesmo padrão usado em src/lib/settings.ts para app_settings.
 let columnsEnsured: Promise<void> | null = null;
-async function ensureApiKeyColumns() {
+export async function ensureApiKeyColumns() {
   if (!columnsEnsured) {
     columnsEnsured = (async () => {
       for (const statement of [
