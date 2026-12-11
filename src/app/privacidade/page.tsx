@@ -51,7 +51,7 @@ export default function PrivacidadePage() {
           serviço, cada um recebendo apenas os dados necessários à sua função:
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li><strong>Groq</strong> — processa o áudio para gerar o texto transcrito (infraestrutura nos EUA).</li>
+          <li><strong>Groq</strong> — processa o áudio para gerar o texto transcrito (infraestrutura nos EUA). Configuramos a opção de retenção zero (Zero Data Retention) do Groq para as chamadas de inferência, reduzindo ao mínimo oferecido pelo fornecedor o tempo que esses dados ficam retidos nos servidores dele.</li>
           <li><strong>Resend</strong> — envia e-mails de login e verificação de conta.</li>
           <li><strong>Vercel</strong> — hospedagem da aplicação e dos servidores.</li>
           <li><strong>Turso</strong> — banco de dados onde ficam sua conta, histórico e configurações.</li>

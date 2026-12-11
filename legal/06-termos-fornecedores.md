@@ -38,16 +38,37 @@ dados pessoais de usuários brasileiros.
   fornecedor mais sensível (conteúdo integral da comunicação). Pela
   documentação pública do Groq ([Your Data](https://console.groq.com/docs/your-data),
   [Privacy Policy](https://groq.com/privacy)): a empresa declara que **não
-  treina nem ajusta modelos com prompts/respostas de clientes de API**, e que
-  dados de inferência **não são retidos por padrão**; há também uma opção de
-  "Zero Data Retention" configurável no console. **Atenção:** a própria
-  página ainda traz uma meta-descrição mencionando retenção padrão de 30
-  dias, que parece desatualizada frente ao corpo do texto — recomendo (a)
-  ativar explicitamente Zero Data Retention no console do Groq usado pelo
-  Ovy, e (b) pedir confirmação por escrito do Groq antes de comercializar em
-  escala, já que o texto público é inconsistente nesse ponto. O tratamento
-  vinculante está no "Groq Services Agreement" + "Data Processing Addendum"
-  do Groq (não a privacy policy) — obter e revisar esses dois documentos.
+  treina nem ajusta modelos com prompts/respostas de clientes de API**. O
+  tratamento vinculante está no "Groq Services Agreement" + "Data Processing
+  Addendum" do Groq (não a privacy policy) — ainda não obtidos/revisados;
+  **pendente de revisão de advogado antes de comercializar em escala**.
+
+  **Zero Data Retention (ZDR) — status em 2026-12-11:**
+  - ✅ **Confirmado pelo usuário**: o toggle "ZDR de APIs de Inferência" foi
+    ativado no console do Groq, na conta cuja chave (`GROQ_API_KEY`) é usada
+    em produção pela OVY. Isso cobre, por categoria de endpoint ("inference"),
+    tanto `/openai/v1/audio/transcriptions` (transcrição,
+    `whisper-large-v3-turbo`) quanto `/openai/v1/chat/completions`
+    (organização de texto, `gpt-oss-20b`) — os dois únicos endpoints/modelos
+    Groq que a OVY usa (`src/lib/groq.ts`). Nenhum uso de batch ou
+    fine-tuning (não afetados pelo ZDR e não usados pela OVY).
+  - ⚠️ **Não verificável a partir daqui** (exige acesso ao console, que esta
+    sessão não tem): se a conta/projeto onde o toggle foi ativado é
+    exatamente a mesma conta/projeto da `GROQ_API_KEY` configurada no Vercel
+    de produção. Contas Groq podem ter múltiplos projetos com chaves
+    diferentes — confirme no console que a chave ativa em produção pertence
+    ao mesmo projeto onde o ZDR aparece ligado.
+  - ⚠️ **Ainda sem confirmação por escrito do Groq**: a documentação pública
+    do Groq é internamente inconsistente sobre uma retenção de até 30 dias
+    para "confiabilidade do sistema e monitoramento de abuso" — não ficou
+    claro, nas fontes públicas consultadas, se essa exceção de 30 dias
+    **continua valendo mesmo com o ZDR ativado** ou se é eliminada por ele.
+    Recomendo abrir chamado no suporte do Groq pedindo confirmação por
+    escrito de que: (a) o ZDR está ativo para a conta/projeto correto; (b)
+    o que acontece com a retenção de 30 dias de abuso/segurança sob ZDR.
+    **Enquanto essa confirmação não chegar, trate a retenção do Groq como
+    "reduzida ao mínimo oferecido pelo fornecedor", não como "zero
+    garantido".**
 - **Stripe** — DPA específico para o Brasil publicado em
   [stripe.com/en-br/legal/dpa](https://stripe.com/en-br/legal/dpa), com um
   "Supplier Data Transfers Addendum" que inclui cláusulas-padrão (SCC)

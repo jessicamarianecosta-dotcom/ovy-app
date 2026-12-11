@@ -97,3 +97,16 @@
 - Não há suíte de testes automatizados no projeto (não existia antes desta
   auditoria) — recomendação, não bloqueante, registrada em
   `legal/05-diretrizes-seguranca.md`.
+
+## 7. Zero Data Retention (Groq) — 2026-12-11
+
+Usuário confirmou ter ativado o toggle "ZDR de APIs de Inferência" na conta
+Groq usada em produção pela OVY. Cobre os dois endpoints/modelos que a OVY
+usa (`whisper-large-v3-turbo` via `/audio/transcriptions`,
+`gpt-oss-20b` via `/chat/completions`). Política de Privacidade e
+`legal/06-termos-fornecedores.md` atualizados com linguagem comprovável
+("reduzimos ao mínimo oferecido pelo fornecedor", não "garantimos zero").
+Pendências em aberto, sem alteração de código: (a) confirmar que o
+toggle foi ativado no mesmo projeto/conta da `GROQ_API_KEY` de produção;
+(b) obter confirmação por escrito do suporte Groq sobre a exceção de
+retenção de 30 dias para abuso/segurança sob ZDR.
