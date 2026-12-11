@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/current-user";
 import { getUserByApiKey } from "@/lib/api-key-auth";
 import { transcribeAndSave } from "@/lib/transcribe-service";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const maxDuration = 120;
 
@@ -38,6 +39,25 @@ export async function POST(request: Request) {
     } catch {
       return json({ error: "Faça login para transcrever." }, { status: 401 });
     }
+  }
+
+  // Proteção contra abuso, independente do limite de minutos do plano
+  // (que já existe em src/lib/minutes.ts): trava rajadas de chamadas tanto
+  // por usuário quanto por IP, para o caso de uma chave de API vazada ou de
+  // uma instância da extensão com bug ficar chamando o endpoint em loop.
+  const ipLimit = await checkRateLimit(`transcribe:ip:${getClientIp(request)}`, 30, 60);
+  if (!ipLimit.allowed) {
+    return json(
+      { error: "Muitas requisições deste endereço. Tente de novo em instantes." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSeconds) } }
+    );
+  }
+  const userLimit = await checkRateLimit(`transcribe:user:${user.id}`, 15, 60);
+  if (!userLimit.allowed) {
+    return json(
+      { error: "Muitas transcrições em sequência. Aguarde um pouco antes de tentar de novo." },
+      { status: 429, headers: { "Retry-After": String(userLimit.retryAfterSeconds) } }
+    );
   }
 
   const formData = await request.formData();

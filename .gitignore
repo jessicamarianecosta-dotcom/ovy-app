@@ -37,6 +37,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# chaves de assinatura Android (nunca commitar; ficam só como secrets do CI)
+*.keystore
+*.jks
+credenciais-NAO-COMMITAR.txt
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

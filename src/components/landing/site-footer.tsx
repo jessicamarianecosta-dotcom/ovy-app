@@ -61,7 +61,9 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-12 text-xs text-gray-400">
-          © {new Date().getFullYear()} Ovy. Todos os direitos reservados.
+          © {new Date().getFullYear()} Ovy. Todos os direitos reservados. Ovy é
+          um produto independente e não possui qualquer vínculo oficial,
+          patrocínio ou endosso do WhatsApp ou da Meta.
         </p>
       </div>
     </footer>

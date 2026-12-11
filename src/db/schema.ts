@@ -17,7 +17,19 @@ export const users = sqliteTable("users", {
   stripeSubscriptionId: text("stripe_subscription_id"),
   stripeSubscriptionStatus: text("stripe_subscription_status"),
   isAdmin: integer("is_admin", { mode: "boolean" }).notNull().default(false),
+  // Legado: chaves geradas antes da auditoria de segurança ficavam aqui em
+  // texto plano. Mantido só para autenticar quem ainda não regenerou a
+  // chave (ver src/lib/api-key-auth.ts) — nenhuma chave nova é mais escrita
+  // aqui. Novas chaves (e qualquer regeneração) só gravam o hash abaixo.
   apiKey: text("api_key").unique(),
+  // HMAC-SHA256 (chave: AUTH_SECRET) da chave de API real — a chave em si
+  // nunca é persistida. Só é possível validar uma chave recebida recalculando
+  // o mesmo hash e comparando; não dá pra "descobrir" a chave a partir do hash.
+  apiKeyHash: text("api_key_hash").unique(),
+  // Últimos 4 caracteres da chave, só para o usuário reconhecer qual chave é
+  // qual na tela de configurações (a chave completa não pode mais ser
+  // reexibida depois de gerada).
+  apiKeyLastFour: text("api_key_last_four"),
   phone: text("phone"),
   passwordHash: text("password_hash"),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
