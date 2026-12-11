@@ -32,17 +32,40 @@ dados pessoais de usuários brasileiros.
 8. **Auditoria/evidência**: direito do Ovy de solicitar evidências razoáveis
    de conformidade.
 
-## Situação atual por fornecedor (a confirmar com o advogado)
+## Situação atual por fornecedor (pesquisado em 2026-12-11; confirmar com advogado antes de contrato formal)
 
-- **Groq** — recebe o áudio bruto da mensagem e o texto gerado. Maior
-  sensibilidade de todos os fornecedores (conteúdo integral da comunicação).
-  Verificar explicitamente a política de retenção/uso de dados de entrada do
-  Groq antes de comercializar em escala.
-- **Stripe** — fornecedor com adequação já amplamente documentada
-  publicamente (PCI-DSS, etc.); ainda assim, confirmar DPA vigente.
-- **Resend, Vercel, Turso** — confirmar existência de Data Processing
-  Agreement (DPA) disponível publicamente e aceitá-lo formalmente quando
-  aplicável.
+- **Groq** — recebe o áudio bruto da mensagem e o texto gerado; é o
+  fornecedor mais sensível (conteúdo integral da comunicação). Pela
+  documentação pública do Groq ([Your Data](https://console.groq.com/docs/your-data),
+  [Privacy Policy](https://groq.com/privacy)): a empresa declara que **não
+  treina nem ajusta modelos com prompts/respostas de clientes de API**, e que
+  dados de inferência **não são retidos por padrão**; há também uma opção de
+  "Zero Data Retention" configurável no console. **Atenção:** a própria
+  página ainda traz uma meta-descrição mencionando retenção padrão de 30
+  dias, que parece desatualizada frente ao corpo do texto — recomendo (a)
+  ativar explicitamente Zero Data Retention no console do Groq usado pelo
+  Ovy, e (b) pedir confirmação por escrito do Groq antes de comercializar em
+  escala, já que o texto público é inconsistente nesse ponto. O tratamento
+  vinculante está no "Groq Services Agreement" + "Data Processing Addendum"
+  do Groq (não a privacy policy) — obter e revisar esses dois documentos.
+- **Stripe** — DPA específico para o Brasil publicado em
+  [stripe.com/en-br/legal/dpa](https://stripe.com/en-br/legal/dpa), com um
+  "Supplier Data Transfers Addendum" que inclui cláusulas-padrão (SCC)
+  brasileiras para transferência internacional sob a LGPD. Stripe atua como
+  operador para processar pagamentos e como controlador para outras
+  finalidades próprias; lista de subprocessadores publicada em
+  [stripe.com/br/legal/preview/service-providers](https://stripe.com/br/legal/preview/service-providers).
+  Adequação já amplamente documentada (PCI-DSS etc.).
+- **Vercel** — DPA público em [vercel.com/legal/dpa](https://vercel.com/legal/dpa),
+  mas o texto vigente parece se aplicar a clientes dos planos **Pro e
+  Enterprise** — confirmar se a conta do Ovy está nesse nível de plano (não
+  no Hobby), pois a cobertura do DPA para o plano Hobby é ambígua nas fontes
+  públicas disponíveis. Papel: Vercel como operador dos dados processados a
+  pedido do Ovy; dados da própria conta Ovy (cobrança, cadastro) tratados pela
+  Vercel como controladora, fora do DPA.
+- **Resend, Turso** — confirmar existência de Data Processing Agreement (DPA)
+  disponível publicamente e aceitá-lo formalmente quando aplicável; não
+  pesquisado em detalhe nesta fase.
 
 ## Para novos fornecedores
 

@@ -25,10 +25,45 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Build debug APK
+      # Build assinado com certificado de release vira o único distribuído
+      # publicamente assim que os 4 secrets abaixo existirem no repositório
+      # (Settings → Secrets and variables → Actions). Até lá, cai para o
+      # build de debug de sempre — nada quebra por falta dos secrets.
+      - name: Check for release signing secrets
+        id: has_release_signing
+        run: |
+          if [ -n "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" ]; then
+            echo "value=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decode release keystore
+        if: steps.has_release_signing.outputs.value == 'true'
+        run: echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/ovy-release.keystore"
+
+      - name: Build release APK (assinada)
+        if: steps.has_release_signing.outputs.value == 'true'
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/ovy-release.keystore
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Build debug APK (fallback, sem secrets de release configurados)
+        if: steps.has_release_signing.outputs.value == 'false'
         run: ./gradlew assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
+        if: steps.has_release_signing.outputs.value == 'true'
+        with:
+          name: ovy-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 90
+
+      - uses: actions/upload-artifact@v4
+        if: steps.has_release_signing.outputs.value == 'false'
         with:
           name: ovy-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
@@ -41,10 +76,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "${{ steps.has_release_signing.outputs.value }}" = "true" ]; then
+            APK_PATH="app/build/outputs/apk/release/app-release.apk"
+            TITLE="Ovy Android"
+            NOTES="Build automático a partir do commit ${{ github.sha }}. Instale habilitando \"Instalar de fontes desconhecidas\" ao abrir o arquivo."
+          else
+            APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+            TITLE="Ovy Android (debug — configure os secrets RELEASE_* para gerar uma build de release assinada)"
+            NOTES="Build automático a partir do commit ${{ github.sha }}. ATENÇÃO: build de debug, não recomendada para distribuição pública contínua — ver legal/05-diretrizes-seguranca.md. Instale habilitando \"Instalar de fontes desconhecidas\" ao abrir o arquivo."
+          fi
           gh release delete android-latest --yes --cleanup-tag || true
           gh release create android-latest \
-            app/build/outputs/apk/debug/app-debug.apk \
+            "$APK_PATH" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Ovy Android (debug)" \
-            --notes "Build automático a partir do commit ${{ github.sha }}. Instale habilitando \"Instalar de fontes desconhecidas\" ao abrir o arquivo." \
+            --title "$TITLE" \
+            --notes "$NOTES" \
             --target "${{ github.sha }}"

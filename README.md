@@ -1,13 +1,13 @@
 # Ovy
 
-Transforme áudios em textos editáveis, organizados e prontos para usar. Micro SaaS de transcrição em português, construído com Next.js, Turso (Drizzle ORM), Auth.js, Replicate (Whisper) e Stripe.
+Transforme áudios em textos editáveis, organizados e prontos para usar. Micro SaaS de transcrição em português, construído com Next.js, Turso (Drizzle ORM), Auth.js, Groq (Whisper) e Stripe.
 
 ## Stack
 
 - **Next.js 16** (App Router) na Vercel
 - **Turso** (libSQL) + **Drizzle ORM**
-- **Auth.js v5** — login com Google e magic link (Resend)
-- **Replicate** — transcrição via `incredibly-fast-whisper`
+- **Auth.js v5** — login com e-mail/senha e magic link (Resend)
+- **Groq** — transcrição via `whisper-large-v3-turbo` + organização de texto via `gpt-oss-20b`
 - **Stripe** — assinatura do plano Pro
 
 ## Desenvolvimento local
@@ -22,7 +22,7 @@ npm run dev
 
 ## Variáveis de ambiente
 
-Veja `.env.example` para a lista completa (Turso, Auth.js, Replicate, Stripe).
+Veja `.env.example` para a lista completa (Turso, Auth.js, Groq, Stripe).
 
 ## Deploy
 

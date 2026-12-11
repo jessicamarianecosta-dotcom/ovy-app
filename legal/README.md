@@ -15,6 +15,7 @@ duplica.
 | `06-termos-fornecedores.md` | Cláusulas-modelo para contratos com fornecedores/operadores | **Obrigatória** |
 | `07-chrome-web-store.md` | Textos prontos para o formulário de publicação na Chrome Web Store | Opcional |
 | `08-marca-e-comercializacao.md` | Notas sobre marca (INPI), uso do nome WhatsApp e comercialização | **Obrigatória** antes de registrar marca ou cobrar nota fiscal |
+| `09-fase2-correcoes.md` | Registro das correções técnicas da Fase 2 (chave de API, rate limiting, Android, Groq) | Não aplicável (registro técnico) |
 
 Nenhum destes documentos substitui aconselhamento jurídico individualizado.
 Eles descrevem o funcionamento real do Ovy tal como verificado no código em

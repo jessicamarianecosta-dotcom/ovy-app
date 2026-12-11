@@ -1,6 +1,7 @@
 # Diretrizes de segurança e tratamento de dados (interna)
 
-Checklist verificado contra o código em 2026-12-11.
+Checklist verificado contra o código em 2026-12-11; atualizado na Fase 2 da
+auditoria (correções técnicas aplicadas).
 
 ## Já implementado (verificado)
 
@@ -21,21 +22,42 @@ Checklist verificado contra o código em 2026-12-11.
 - [x] CORS aberto (`*`) apenas na rota `/api/transcribe`, e apenas porque a
       autenticação ali é por header `Authorization` (não por cookie), o que
       evita CSRF mesmo com CORS aberto.
+- [x] **(Fase 2)** `users.apiKey` deixou de ser gravado em texto plano:
+      chaves novas/regeneradas só gravam HMAC-SHA256 (`apiKeyHash`) + últimos
+      4 caracteres para exibição; a chave completa só é mostrada uma vez, no
+      momento da geração (ver `src/lib/api-key-auth.ts`,
+      `src/components/api-key-card.tsx`). Chaves antigas (texto plano) ainda
+      autenticam até o usuário regenerar — compatibilidade, não uma falha nova.
+- [x] **(Fase 2)** Rate limiting por usuário e por IP em `/api/transcribe`
+      (15/min por usuário, 30/min por IP) e `/api/share-target`
+      (15/min por usuário), além de limite de tentativas de login por e-mail
+      e por IP (proteção de força bruta) — `src/lib/rate-limit.ts`.
+- [x] **(Fase 2)** Removido `/api/extension/transcribe-chunk`: endpoint
+      autenticado por API key que chamava o Groq diretamente **sem checar
+      nem descontar minutos do plano** e sem estar referenciado por nenhum
+      cliente (extensão, Android ou web) — superfície de abuso sem uso real,
+      eliminada.
 
 ## Riscos identificados (ver relatório da auditoria para detalhe e severidade)
 
-- [ ] `users.apiKey` fica em texto plano no banco (necessário hoje para
-      permitir reexibição da chave ao usuário na tela de configurações —
-      mudar exige decisão de produto: chave de uso único revelada apenas na
-      criação, com hash no banco).
-- [ ] Nenhum rate limiting por IP/usuário nas rotas de transcrição além do
-      limite de minutos do plano — um usuário free pode fazer muitas
-      chamadas pequenas em sequência.
-- [ ] APK Android distribuído é build **debug**, não assinado para produção
-      — não recomendado para distribuição pública contínua.
+- [x] **(Fase 2 — corrigido)** APK Android público era assinado com a
+      **keystore de debug do Android, com senha pública e conhecida**
+      (`android`/`androiddebugkey`) — qualquer pessoa podia gerar um APK
+      malicioso assinado com a mesma identidade e distribuí-lo como
+      "atualização" do Ovy. Gerada uma keystore de release própria (entregue
+      ao usuário fora do repositório) e configurado `android/app/build.gradle.kts`
+      + `.github/workflows/android-build.yml` para assinar e distribuir a
+      build de **release** assim que os 4 secrets `RELEASE_*` forem
+      configurados no GitHub — até lá, o pipeline continua gerando a build de
+      debug (nada quebra). **Pendente de ação do usuário**: configurar os
+      secrets (ver `legal/09-fase2-correcoes.md`).
 - [ ] Extensão hoje é distribuída por .zip fora da Chrome Web Store
       (sideload) — normal em fase pré-lançamento, mas não deve ser o canal
       final.
+- [ ] Sem WAF/anti-bot dedicado na frente do `/api/transcribe` — o rate
+      limiting (Fase 2) reduz abuso automatizado simples, mas não substitui
+      proteção de borda (ex.: Vercel Firewall/Bot Management) para tráfego em
+      maior escala.
 
 ## Regras para qualquer nova funcionalidade
 

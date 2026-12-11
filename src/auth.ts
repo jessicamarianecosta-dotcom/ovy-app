@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm";
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { db } from "@/db";
 import { accounts, sessions, users, verificationTokens } from "@/db/schema";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: DrizzleAdapter(db, {
@@ -40,10 +41,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         email: { label: "E-mail", type: "email" },
         password: { label: "Senha", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         const email = String(credentials?.email || "").trim().toLowerCase();
         const password = String(credentials?.password || "");
         if (!email || !password) return null;
+
+        // Proteção contra força bruta de senha: trava por e-mail tentado e
+        // por IP, para não deixar nem um e-mail específico nem um único
+        // atacante tentarem senhas em sequência sem limite.
+        const ipLimit = await checkRateLimit(`login:ip:${getClientIp(request)}`, 20, 300);
+        const emailLimit = await checkRateLimit(`login:email:${email}`, 10, 300);
+        if (!ipLimit.allowed || !emailLimit.allowed) return null;
 
         const user = await db.query.users.findFirst({ where: eq(users.email, email) });
         if (!user?.passwordHash) return null;

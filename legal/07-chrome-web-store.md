@@ -81,12 +81,21 @@ código atual.
    login do próprio usuário — não pode ser feito por aqui).
 2. Capturas de tela da extensão em uso (mín. 1, recomendado 3–5) — não geradas
    nesta auditoria por depender de sessão real logada no WhatsApp Web.
-2. Preencher o formulário de práticas de dados (Data safety) dentro do
+3. Preencher o formulário de práticas de dados (Data safety) dentro do
    painel do desenvolvedor, usando o texto acima como base.
-3. Confirmar se o ícone/nome não geram confusão de afiliação com o WhatsApp —
+4. Confirmar se o ícone/nome não geram confusão de afiliação com o WhatsApp —
    a política da Google proíbe sugerir parceria oficial. O ícone atual (logo
    "Ovy" próprio, sem elementos visuais do WhatsApp) já está em conformidade;
    evitar usar o termo "WhatsApp" de forma destacada no ícone ou no nome de
    um jeito que pareça produto oficial (o nome atual, "Ovy — Transcrever
    WhatsApp Web", é uso nominativo descritivo, geralmente aceito, mas a
-   palavra "WhatsApp" não deve aparecer no ícone).
+   palavra "WhatsApp" não deve aparecer no ícone). Rodapé do site já inclui
+   aviso de que o Ovy não tem vínculo oficial (Fase 1).
+
+## Atualização Fase 2 (2026-12-11)
+
+Itens técnicos que embasavam o formulário de privacidade foram reforçados:
+chave de API deixou de ficar em texto plano no servidor, e há rate limiting
+contra abuso em todas as rotas de transcrição (ver `09-fase2-correcoes.md`).
+Nenhuma declaração deste documento precisou mudar — o comportamento real já
+era (e continua sendo) o descrito acima.

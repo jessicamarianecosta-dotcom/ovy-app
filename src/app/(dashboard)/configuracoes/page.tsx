@@ -28,7 +28,7 @@ export default async function ConfiguracoesPage() {
         </dl>
       </div>
 
-      <ApiKeyCard initialApiKey={user.apiKey} />
+      <ApiKeyCard legacyPlaintextApiKey={user.apiKey} lastFour={user.apiKeyLastFour} />
 
       <form action={signOutAction} className="mt-6">
         <button

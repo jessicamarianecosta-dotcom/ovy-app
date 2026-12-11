@@ -159,7 +159,7 @@ export default async function ComecarPage({ searchParams }: PageProps<"/comecar"
       </section>
 
       <div className="mt-6">
-        <ApiKeyCard initialApiKey={user.apiKey} />
+        <ApiKeyCard legacyPlaintextApiKey={user.apiKey} lastFour={user.apiKeyLastFour} />
       </div>
 
       <div className="mt-6 flex items-center gap-2 rounded-2xl border border-neutral-200 bg-neutral-50 px-5 py-4 text-sm text-neutral-600">

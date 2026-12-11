@@ -28,6 +28,28 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+
+        // Keystore de release, nunca commitada — vem só de variáveis de
+        // ambiente (preenchidas pelo GitHub Actions a partir de secrets do
+        // repositório). Sem essas variáveis (ex: build local de
+        // desenvolvimento), este signingConfig simplesmente não é criado, e
+        // "release" cai de volta a ficar sem assinatura — nunca usa, nem por
+        // engano, a keystore de debug (que tem senha pública e conhecida) pra
+        // assinar um build pensado para distribuição.
+        val releaseStoreFile = System.getenv("RELEASE_KEYSTORE_PATH")
+        val releaseStorePassword = System.getenv("RELEASE_STORE_PASSWORD")
+        val releaseKeyAlias = System.getenv("RELEASE_KEY_ALIAS")
+        val releaseKeyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+        if (releaseStoreFile != null && releaseStorePassword != null &&
+            releaseKeyAlias != null && releaseKeyPassword != null
+        ) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
@@ -36,6 +58,7 @@ android {
         }
         release {
             isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 

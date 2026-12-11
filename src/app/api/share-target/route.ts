@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/current-user";
 import { transcribeAndSave } from "@/lib/transcribe-service";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export const maxDuration = 120;
 
@@ -18,6 +19,13 @@ export async function POST(request: Request) {
     // caso (não dá pra retomar o compartilhamento depois do login), mas é
     // melhor que travar numa tela em branco.
     return NextResponse.redirect(new URL("/entrar", request.url), 303);
+  }
+
+  const limit = await checkRateLimit(`transcribe:user:${user.id}`, 15, 60);
+  if (!limit.allowed) {
+    const url = new URL("/app", request.url);
+    url.searchParams.set("erro", "Muitas transcrições em sequência. Aguarde um pouco e tente de novo.");
+    return NextResponse.redirect(url, 303);
   }
 
   const formData = await request.formData();
