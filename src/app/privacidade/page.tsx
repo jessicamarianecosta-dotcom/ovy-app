@@ -21,37 +21,85 @@ export default function PrivacidadePage() {
 
         <h2 className="mt-6 text-lg font-semibold text-ovy-navy">2. Como usamos seus dados</h2>
         <p className="mt-2">
-          O áudio enviado é processado para gerar a transcrição e, em seguida,
-          descartado — não armazenamos o arquivo de áudio de forma permanente.
-          O texto da transcrição é salvo na sua conta apenas quando você opta
-          por salvá-lo, e fica visível somente para você.
+          O áudio enviado é processado só para gerar a transcrição e, em
+          seguida, descartado — não armazenamos o arquivo de áudio de forma
+          permanente. O texto resultante (versão literal e versão organizada)
+          é salvo automaticamente no histórico da sua conta assim que a
+          transcrição termina, para que você possa consultá-lo depois, e fica
+          visível somente para você. Você pode excluir qualquer transcrição do
+          histórico a qualquer momento (seção 5).
+        </p>
+        <p className="mt-2">
+          A base legal para esse tratamento é a execução do contrato de uso do
+          Ovy (art. 7º, V, da LGPD): transcrever o áudio que você mesmo envia é
+          a própria função do serviço que você contratou.
+        </p>
+        <p className="mt-2">
+          <strong>Dados de terceiros nas mensagens:</strong> se o áudio que
+          você transcreve contém a voz ou menciona dados pessoais de outra
+          pessoa (ex.: um contato que te mandou o áudio no WhatsApp), você é
+          responsável por ter base legal para tratar esse conteúdo (geralmente
+          o uso legítimo de uma conversa da qual você já participa) e por
+          observar os direitos dessa pessoa. O Ovy apenas processa o áudio que
+          você decide enviar; não acessamos outras mensagens, contatos ou
+          mídias da sua conta do WhatsApp.
         </p>
 
         <h2 className="mt-6 text-lg font-semibold text-ovy-navy">3. Compartilhamento com terceiros</h2>
         <p className="mt-2">
-          Usamos provedores para operar o serviço: processamento de
-          transcrição (Groq), autenticação por e-mail (Resend), hospedagem
-          (Vercel), banco de dados (Turso) e pagamentos (Stripe). Esses
-          provedores processam dados estritamente para viabilizar essas
-          funções.
+          Usamos provedores (operadores, nos termos da LGPD) para operar o
+          serviço, cada um recebendo apenas os dados necessários à sua função:
         </p>
-
-        <h2 className="mt-6 text-lg font-semibold text-ovy-navy">4. Segurança</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li><strong>Groq</strong> — processa o áudio para gerar o texto transcrito (infraestrutura nos EUA).</li>
+          <li><strong>Resend</strong> — envia e-mails de login e verificação de conta.</li>
+          <li><strong>Vercel</strong> — hospedagem da aplicação e dos servidores.</li>
+          <li><strong>Turso</strong> — banco de dados onde ficam sua conta, histórico e configurações.</li>
+          <li><strong>Stripe</strong> — processamento de pagamentos e dados de cobrança do plano Pro e pacotes avulsos.</li>
+        </ul>
         <p className="mt-2">
-          O acesso à sua conta é protegido por autenticação. Trabalhamos para
-          manter boas práticas de segurança, mas não prometemos criptografia
-          de ponta a ponta nem certificações que ainda não implementamos.
+          Alguns desses provedores podem processar dados fora do Brasil
+          (transferência internacional), o que fazemos com base no art. 33 da
+          LGPD, exigindo desses provedores garantias contratuais de proteção
+          de dados equivalentes. Não vendemos seus dados, e não os usamos para
+          treinar modelos de terceiros nem para publicidade.
         </p>
 
-        <h2 className="mt-6 text-lg font-semibold text-ovy-navy">5. Seus direitos</h2>
+        <h2 className="mt-6 text-lg font-semibold text-ovy-navy">4. Retenção e exclusão</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>Arquivo de áudio enviado: processado em memória e descartado logo após a transcrição; não fica salvo.</li>
+          <li>Texto transcrito: mantido no histórico até você excluí-lo ou encerrar sua conta.</li>
+          <li>Dados de cadastro (e-mail, telefone, senha com hash): mantidos enquanto a conta existir.</li>
+          <li>Registros de cobrança: mantidos pelo prazo exigido pela legislação fiscal e pelo Código Civil (em geral até 5 anos).</li>
+          <li>Ao encerrar a conta, excluímos seus dados em até 30 dias, ressalvado o que a lei exigir manter por mais tempo (ex.: dados fiscais).</li>
+        </ul>
+
+        <h2 className="mt-6 text-lg font-semibold text-ovy-navy">5. Seus direitos (LGPD)</h2>
         <p className="mt-2">
           Você pode excluir qualquer transcrição salva a qualquer momento pelo
-          histórico, e pode encerrar sua conta entrando em contato conosco.
+          histórico. Além disso, nos termos dos arts. 17 a 22 da LGPD, você
+          pode solicitar a qualquer momento: confirmação de tratamento, acesso
+          aos seus dados, correção, anonimização ou exclusão de dados
+          desnecessários, portabilidade, informação sobre compartilhamento com
+          terceiros e revogação de consentimento, além do encerramento
+          completo da conta. Responderemos em até 15 dias.
         </p>
 
-        <h2 className="mt-6 text-lg font-semibold text-ovy-navy">6. Contato</h2>
+        <h2 className="mt-6 text-lg font-semibold text-ovy-navy">6. Segurança e incidentes</h2>
         <p className="mt-2">
-          Dúvidas sobre privacidade:{" "}
+          O acesso à sua conta é protegido por autenticação (senha com hash ou
+          link de login por e-mail) e tráfego criptografado (HTTPS).
+          Trabalhamos para manter boas práticas de segurança, mas não
+          prometemos criptografia de ponta a ponta, anonimato nem
+          certificações que ainda não implementamos. Em caso de incidente de
+          segurança que possa gerar risco relevante, comunicaremos a ANPD e os
+          titulares afetados nos termos do art. 48 da LGPD.
+        </p>
+
+        <h2 className="mt-6 text-lg font-semibold text-ovy-navy">7. Contato e encarregado</h2>
+        <p className="mt-2">
+          Dúvidas sobre privacidade, solicitações de direitos de titular ou
+          relato de incidentes:{" "}
           <a href="mailto:contato@ovyapp.com.br" className="underline">
             contato@ovyapp.com.br
           </a>
@@ -62,7 +110,7 @@ export default function PrivacidadePage() {
           id="extensao-chrome"
           className="mt-10 scroll-mt-24 text-lg font-semibold text-ovy-navy"
         >
-          7. Extensão do Ovy para Chrome (WhatsApp Web)
+          8. Extensão do Ovy para Chrome (WhatsApp Web)
         </h2>
         <p className="mt-2">
           Esta seção detalha, especificamente, o que a extensão{" "}
@@ -118,7 +166,7 @@ export default function PrivacidadePage() {
         <p className="mt-2">
           O áudio capturado pela extensão é enviado para o Ovy, transcrito e
           descartado em seguida — assim como qualquer outro áudio enviado ao
-          Ovy (seção 2 acima), ele não é armazenado de forma permanente. A
+          Ovy (seção 2 acima), e não é armazenado de forma permanente. A
           extensão não grava a tela, o microfone, o histórico de navegação
           nem o conteúdo de outras abas ou sites: ela só atua dentro de
           web.whatsapp.com, e só no momento em que você clica para
