@@ -1,10 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Mic, History, CreditCard, Settings, ShieldCheck, LogOut, BookOpen } from "lucide-react";
 import { getCurrentUser } from "@/lib/current-user";
 import { FloatingRecordButton } from "@/components/floating-record-button";
 import { InstallAppBanner } from "@/components/install-app-banner";
+import { OvyLogo } from "@/components/ovy-logo";
+import { MobileNav } from "@/components/mobile-nav";
 import { signOutAction } from "./actions";
 
 const NAV_ITEMS = [
@@ -26,9 +27,8 @@ export default async function DashboardLayout({
   return (
     <div className="flex flex-1 bg-ovy-surface">
       <aside className="hidden w-64 flex-col bg-ovy-navy p-4 sm:flex">
-        <Link href="/app" className="flex items-center gap-2 px-2">
-          <Image src="/brand/ovy-logo.png" alt="Ovy" width={1181} height={1181} className="h-8 w-8" />
-          <span className="text-lg font-extrabold text-white">Ovy</span>
+        <Link href="/app" className="flex items-center px-2">
+          <OvyLogo textClassName="text-white" barClassName="bg-gradient-to-b from-white/60 to-ovy-violet-light" textSize="text-xl" />
         </Link>
         <nav className="mt-8 flex flex-col gap-1">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => (
@@ -64,17 +64,10 @@ export default async function DashboardLayout({
 
       <div className="flex flex-1 flex-col">
         <header className="flex items-center justify-between bg-ovy-navy px-4 py-3 sm:hidden">
-          <Link href="/app" className="flex items-center gap-2">
-            <Image src="/brand/ovy-logo.png" alt="Ovy" width={1181} height={1181} className="h-7 w-7" />
-            <span className="font-extrabold text-white">Ovy</span>
+          <Link href="/app" className="flex items-center">
+            <OvyLogo textClassName="text-white" barClassName="bg-gradient-to-b from-white/60 to-ovy-violet-light" />
           </Link>
-          <nav className="flex items-center gap-3 text-xs font-medium">
-            {NAV_ITEMS.map(({ href, label }) => (
-              <Link key={href} href={href} className="text-white/70">
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <MobileNav isAdmin={user.isAdmin} onSignOut={signOutAction} />
         </header>
         <InstallAppBanner />
         <main className="flex-1 bg-ovy-surface p-4 sm:p-8">{children}</main>

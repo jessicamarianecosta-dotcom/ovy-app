@@ -197,7 +197,7 @@ export function TranscribeStudio({ minutesLeft }: { minutesLeft: number }) {
               type="button"
               onClick={isRecording ? stopRecording : startRecording}
               className={`flex h-20 w-20 items-center justify-center rounded-full transition ${
-                isRecording ? "bg-red-500 text-white" : "ovy-btn-primary"
+                isRecording ? "bg-red-500 text-white" : "ovy-btn-primary ovy-pulse"
               }`}
             >
               {isRecording ? <Square className="h-7 w-7" /> : <Mic className="h-7 w-7" />}

@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CheckCircle2, Copy } from "lucide-react";
+import { OvyLogo } from "@/components/ovy-logo";
 
 export function ShareResultCard({
   transcriptionId,
@@ -30,8 +30,7 @@ export function ShareResultCard({
   return (
     <div className="w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl">
       <div className="flex items-center gap-2 bg-ovy-navy px-6 py-4">
-        <Image src="/brand/ovy-logo.png" alt="Ovy" width={1181} height={1181} className="h-7 w-7" />
-        <span className="text-sm font-medium text-white/90">Ovy</span>
+        <OvyLogo textClassName="text-white" barClassName="bg-gradient-to-b from-white/60 to-ovy-violet-light" />
       </div>
 
       <div className="p-6">

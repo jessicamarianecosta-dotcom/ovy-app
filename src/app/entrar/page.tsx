@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { OvyLogo } from "@/components/ovy-logo";
 import { signInWithEmail, signInWithPassword, signUpWithPassword } from "./actions";
 
 export default async function EntrarPage({
@@ -15,7 +15,7 @@ export default async function EntrarPage({
       <div className="ovy-card w-full max-w-sm p-8">
         <div className="text-center">
           <Link href="/" className="inline-flex items-center justify-center">
-            <Image src="/brand/ovy-logo.png" alt="Ovy" width={1181} height={1181} className="h-10 w-10" />
+            <OvyLogo textSize="text-2xl" barHeight="h-5" />
           </Link>
           <h1 className="mt-4 text-xl font-semibold text-ovy-navy">
             {mode === "cadastro" ? "Crie sua conta" : "Entre na sua conta"}
