@@ -14,13 +14,13 @@ export default async function PlanoPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-semibold">Meu plano</h1>
+      <h1 className="text-2xl font-extrabold text-ovy-navy">Meu plano</h1>
 
-      <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6">
+      <div className="ovy-card mt-6 p-6">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm text-neutral-500">Plano atual</p>
-            <p className="text-lg font-semibold capitalize">
+            <p className="text-lg font-semibold capitalize text-ovy-navy">
               {user.plan === "pro" ? "Pro" : "Gratuito"}
             </p>
           </div>
@@ -32,14 +32,14 @@ export default async function PlanoPage() {
             <span>{used} min usados</span>
             <span>{total} min / mês</span>
           </div>
-          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-neutral-100">
+          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-ovy-surface">
             <div
-              className="h-full bg-neutral-900"
+              className="h-full bg-ovy-violet"
               style={{ width: `${percentUsed}%` }}
             />
           </div>
           <p className="mt-3 text-sm text-neutral-600">
-            Você tem <strong>{left} minutos</strong> disponíveis agora
+            Você tem <strong className="text-ovy-navy">{left} minutos</strong> disponíveis agora
             {user.extraMinutesBalance > 0 && (
               <> (incluindo {user.extraMinutesBalance} min de pacotes extras)</>
             )}
@@ -49,11 +49,12 @@ export default async function PlanoPage() {
       </div>
 
       {user.plan === "free" && (
-        <div className="mt-6 rounded-2xl border border-neutral-900 bg-neutral-900 p-6 text-white">
-          <p className="font-semibold">
-            Plano Pro — R$ {settings.proPlanPriceBrl.toFixed(2).replace(".", ",")}/mês
+        <div className="mt-6 rounded-2xl bg-ovy-navy p-6 text-white">
+          <p className="text-xs font-bold uppercase tracking-wide text-ovy-violet-light">Pro</p>
+          <p className="mt-1 font-semibold">
+            R$ {settings.proPlanPriceBrl.toFixed(2).replace(".", ",")}/mês
           </p>
-          <p className="mt-1 text-sm text-neutral-300">
+          <p className="mt-1 text-sm text-white/70">
             {settings.proPlanMinutes} minutos por mês para transcrever sem se preocupar.
           </p>
           <div className="mt-4">
@@ -63,15 +64,15 @@ export default async function PlanoPage() {
       )}
 
       <div className="mt-6">
-        <h2 className="text-lg font-semibold">Pacotes avulsos de minutos</h2>
+        <h2 className="text-lg font-semibold text-ovy-navy">Pacotes avulsos de minutos</h2>
         <p className="mt-1 text-sm text-neutral-500">
           Sem assinatura, sem mensalidade — compra única, os minutos ficam guardados pra quando precisar.
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {EXTRA_PACKS.map((pack) => (
-            <div key={pack.id} className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-5">
-              <p className="font-semibold">{pack.label}</p>
-              <p className="mt-1 text-2xl font-semibold">{pack.minutes} min</p>
+            <div key={pack.id} className="ovy-card flex flex-col p-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-ovy-violet">{pack.label}</p>
+              <p className="mt-1 text-2xl font-extrabold text-ovy-navy">{pack.minutes} min</p>
               <p className="mt-1 text-sm text-neutral-500">
                 R$ {pack.priceBRL.toFixed(2).replace(".", ",")}
               </p>

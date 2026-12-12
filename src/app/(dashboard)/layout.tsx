@@ -24,17 +24,18 @@ export default async function DashboardLayout({
   if (!user) redirect("/entrar");
 
   return (
-    <div className="flex flex-1">
-      <aside className="hidden w-60 flex-col border-r border-neutral-200 bg-white p-4 sm:flex">
-        <Link href="/app" className="flex items-center px-2">
+    <div className="flex flex-1 bg-ovy-surface">
+      <aside className="hidden w-64 flex-col bg-ovy-navy p-4 sm:flex">
+        <Link href="/app" className="flex items-center gap-2 px-2">
           <Image src="/brand/ovy-logo.png" alt="Ovy" width={1181} height={1181} className="h-8 w-8" />
+          <span className="text-lg font-extrabold text-white">Ovy</span>
         </Link>
         <nav className="mt-8 flex flex-col gap-1">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
-              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+              className="flex items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               <Icon className="h-4 w-4" />
               {label}
@@ -43,7 +44,7 @@ export default async function DashboardLayout({
           {user.isAdmin && (
             <Link
               href="/admin"
-              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+              className="flex items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               <ShieldCheck className="h-4 w-4" />
               Admin
@@ -53,7 +54,7 @@ export default async function DashboardLayout({
         <form action={signOutAction} className="mt-auto">
           <button
             type="submit"
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-neutral-500 hover:bg-neutral-100"
+            className="flex w-full items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-white/50 transition hover:bg-white/10 hover:text-white"
           >
             <LogOut className="h-4 w-4" />
             Sair
@@ -62,20 +63,21 @@ export default async function DashboardLayout({
       </aside>
 
       <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-neutral-200 bg-white px-4 py-3 sm:hidden">
-          <Link href="/app" className="flex items-center">
+        <header className="flex items-center justify-between bg-ovy-navy px-4 py-3 sm:hidden">
+          <Link href="/app" className="flex items-center gap-2">
             <Image src="/brand/ovy-logo.png" alt="Ovy" width={1181} height={1181} className="h-7 w-7" />
+            <span className="font-extrabold text-white">Ovy</span>
           </Link>
-          <nav className="flex items-center gap-3 text-xs">
+          <nav className="flex items-center gap-3 text-xs font-medium">
             {NAV_ITEMS.map(({ href, label }) => (
-              <Link key={href} href={href} className="text-neutral-500">
+              <Link key={href} href={href} className="text-white/70">
                 {label}
               </Link>
             ))}
           </nav>
         </header>
         <InstallAppBanner />
-        <main className="flex-1 bg-neutral-50 p-4 sm:p-8">{children}</main>
+        <main className="flex-1 bg-ovy-surface p-4 sm:p-8">{children}</main>
       </div>
       <FloatingRecordButton />
     </div>

@@ -24,7 +24,7 @@ export function UpgradeButton() {
         await redirectToUrl("/api/billing/checkout");
         setLoading(false);
       }}
-      className="rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-50"
+      className="ovy-btn-primary rounded-full px-5 py-2.5 text-sm font-medium disabled:opacity-50"
     >
       {loading ? "Redirecionando…" : "Assinar o plano Pro"}
     </button>
@@ -52,7 +52,7 @@ export function BuyPackButton({ packId, label }: { packId: string; label: string
         }
         window.location.href = data.url;
       }}
-      className="w-full rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:bg-neutral-50 disabled:opacity-50"
+      className="w-full rounded-full border border-ovy-violet-light/50 px-5 py-2.5 text-sm font-medium text-ovy-navy hover:bg-violet-50 disabled:opacity-50"
     >
       {loading ? "Redirecionando…" : label}
     </button>
@@ -70,7 +70,7 @@ export function ManageBillingButton() {
         await redirectToUrl("/api/billing/portal");
         setLoading(false);
       }}
-      className="rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:bg-neutral-50 disabled:opacity-50"
+      className="rounded-full border border-ovy-violet-light/50 px-5 py-2.5 text-sm font-medium text-ovy-navy hover:bg-violet-50 disabled:opacity-50"
     >
       {loading ? "Redirecionando…" : "Gerenciar assinatura"}
     </button>

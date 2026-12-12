@@ -61,7 +61,7 @@ export function InstallAppBanner() {
           <button
             type="button"
             onClick={handleInstallClick}
-            className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ovy-navy hover:bg-white/90"
+            className="flex items-center gap-1.5 rounded-full bg-ovy-violet px-3 py-1.5 text-xs font-semibold text-white hover:bg-ovy-violet/90"
           >
             <Download className="h-3.5 w-3.5" />
             Baixar app

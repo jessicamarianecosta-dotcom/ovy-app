@@ -181,15 +181,13 @@ export function TranscribeStudio({ minutesLeft }: { minutesLeft: number }) {
       }}
       onDragLeave={() => setIsDraggingOver(false)}
       onDrop={onDrop}
-      className={`rounded-2xl border p-8 text-center transition ${
-        isDraggingOver
-          ? "border-violet-400 bg-violet-50"
-          : "border-neutral-200 bg-white"
+      className={`ovy-card p-8 text-center transition ${
+        isDraggingOver ? "border-ovy-violet-light bg-violet-50" : ""
       }`}
     >
       {isProcessing ? (
         <div className="flex flex-col items-center gap-3 py-8">
-          <Loader2 className="h-8 w-8 animate-spin text-neutral-500" />
+          <Loader2 className="h-8 w-8 animate-spin text-ovy-violet" />
           <p className="text-sm text-neutral-500">Transcrevendo seu áudio…</p>
         </div>
       ) : (
@@ -199,9 +197,7 @@ export function TranscribeStudio({ minutesLeft }: { minutesLeft: number }) {
               type="button"
               onClick={isRecording ? stopRecording : startRecording}
               className={`flex h-20 w-20 items-center justify-center rounded-full transition ${
-                isRecording
-                  ? "bg-red-500 text-white"
-                  : "bg-neutral-900 text-white hover:bg-neutral-700"
+                isRecording ? "bg-red-500 text-white" : "ovy-btn-primary"
               }`}
             >
               {isRecording ? <Square className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
@@ -220,9 +216,9 @@ export function TranscribeStudio({ minutesLeft }: { minutesLeft: number }) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:bg-neutral-50"
+            className="inline-flex items-center gap-2 rounded-full border border-ovy-violet-light/60 px-5 py-2.5 text-sm font-medium text-ovy-navy hover:bg-violet-50"
           >
-            <Upload className="h-4 w-4" />
+            <Upload className="h-4 w-4 text-ovy-violet" />
             Enviar arquivo de áudio
           </button>
           <input

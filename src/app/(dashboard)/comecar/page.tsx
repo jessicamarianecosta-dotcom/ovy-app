@@ -14,11 +14,11 @@ function Step({
 }) {
   return (
     <div className="flex gap-4">
-      <div className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
+      <div className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-ovy-navy text-sm font-semibold text-white">
         {n}
       </div>
       <div className="pb-6">
-        <p className="font-medium text-neutral-900">{title}</p>
+        <p className="font-medium text-ovy-navy">{title}</p>
         <div className="mt-1 text-sm text-neutral-600">{children}</div>
       </div>
     </div>
@@ -42,17 +42,17 @@ export default async function ComecarPage({ searchParams }: PageProps<"/comecar"
         </div>
       )}
 
-      <h1 className="text-2xl font-semibold">Como usar o Ovy</h1>
+      <h1 className="text-2xl font-extrabold text-ovy-navy">Como usar o Ovy</h1>
       <p className="mt-1 text-sm text-neutral-500">
         O Ovy funciona de dois jeitos — escolha um ou configure os dois, usando a mesma
         chave de API nos dois lugares.
       </p>
 
       {/* ---------------- Computador ---------------- */}
-      <section className="mt-8 rounded-2xl border border-neutral-200 bg-white p-6">
+      <section className="ovy-card mt-8 p-6">
         <div className="flex items-center gap-2">
-          <Laptop className="h-5 w-5 text-neutral-900" />
-          <h2 className="font-semibold text-neutral-900">No computador (WhatsApp Web)</h2>
+          <Laptop className="h-5 w-5 text-ovy-violet" />
+          <h2 className="font-semibold text-ovy-navy">No computador (WhatsApp Web)</h2>
         </div>
         <p className="mt-1 text-sm text-neutral-500">
           Uma extensão do Chrome que adiciona um botão de transcrever em cada áudio.
@@ -66,7 +66,7 @@ export default async function ComecarPage({ searchParams }: PageProps<"/comecar"
             </p>
             <a
               href="/extensao"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700"
+              className="ovy-btn-primary mt-3 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
             >
               <Download className="h-4 w-4" />
               Baixar extensão (.zip)
@@ -103,7 +103,7 @@ export default async function ComecarPage({ searchParams }: PageProps<"/comecar"
                 href="https://web.whatsapp.com"
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-neutral-900 underline"
+                className="font-medium text-ovy-violet underline"
               >
                 web.whatsapp.com
               </a>{" "}
@@ -116,10 +116,10 @@ export default async function ComecarPage({ searchParams }: PageProps<"/comecar"
       </section>
 
       {/* ---------------- Celular ---------------- */}
-      <section className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6">
+      <section className="ovy-card mt-6 p-6">
         <div className="flex items-center gap-2">
-          <Smartphone className="h-5 w-5 text-neutral-900" />
-          <h2 className="font-semibold text-neutral-900">No celular (compartilhar áudio)</h2>
+          <Smartphone className="h-5 w-5 text-ovy-violet" />
+          <h2 className="font-semibold text-ovy-navy">No celular (compartilhar áudio)</h2>
         </div>
         <p className="mt-1 text-sm text-neutral-500">
           O app Android é o próprio Ovy — e recebe áudio direto do botão compartilhar do
@@ -134,7 +134,7 @@ export default async function ComecarPage({ searchParams }: PageProps<"/comecar"
             </p>
             <a
               href="/android"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700"
+              className="ovy-btn-primary mt-3 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
             >
               <Download className="h-4 w-4" />
               Baixar app Android (.apk)
@@ -162,11 +162,11 @@ export default async function ComecarPage({ searchParams }: PageProps<"/comecar"
         <ApiKeyCard legacyPlaintextApiKey={user.apiKey} lastFour={user.apiKeyLastFour} />
       </div>
 
-      <div className="mt-6 flex items-center gap-2 rounded-2xl border border-neutral-200 bg-neutral-50 px-5 py-4 text-sm text-neutral-600">
-        <MousePointerClick className="h-4 w-4 flex-none" />
+      <div className="mt-6 flex items-center gap-2 rounded-2xl border border-ovy-violet-light/30 bg-violet-50/50 px-5 py-4 text-sm text-neutral-600">
+        <MousePointerClick className="h-4 w-4 flex-none text-ovy-violet" />
         <p>
           Pode voltar a esta página quando quiser pelo menu{" "}
-          <Link href="/comecar" className="font-medium text-neutral-900 underline">
+          <Link href="/comecar" className="font-medium text-ovy-violet underline">
             Como usar
           </Link>
           .

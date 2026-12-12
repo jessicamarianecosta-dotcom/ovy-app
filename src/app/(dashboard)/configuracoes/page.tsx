@@ -7,21 +7,21 @@ export default async function ConfiguracoesPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-semibold">Configurações</h1>
+      <h1 className="text-2xl font-extrabold text-ovy-navy">Configurações</h1>
 
-      <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6">
+      <div className="ovy-card mt-6 p-6">
         <dl className="space-y-4 text-sm">
           <div className="flex justify-between">
             <dt className="text-neutral-500">Nome</dt>
-            <dd className="font-medium">{user.name ?? "—"}</dd>
+            <dd className="font-medium text-ovy-navy">{user.name ?? "—"}</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-neutral-500">E-mail</dt>
-            <dd className="font-medium">{user.email}</dd>
+            <dd className="font-medium text-ovy-navy">{user.email}</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-neutral-500">Plano</dt>
-            <dd className="font-medium capitalize">
+            <dd className="font-medium capitalize text-ovy-navy">
               {user.plan === "pro" ? "Pro" : "Gratuito"}
             </dd>
           </div>

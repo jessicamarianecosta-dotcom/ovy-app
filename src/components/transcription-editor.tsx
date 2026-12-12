@@ -104,31 +104,31 @@ export function TranscriptionEditor({
   }
 
   return (
-    <div className="relative rounded-2xl border border-neutral-200 bg-white p-6">
+    <div className="ovy-card relative p-6">
       {onClose && (
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar resultado da transcrição"
           title="Fechar"
-          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700"
+          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition hover:bg-violet-50 hover:text-ovy-violet"
         >
           <X className="h-4 w-4" />
         </button>
       )}
 
       {readOnlyTitle && (
-        <h2 className="mb-4 pr-10 text-lg font-semibold">{readOnlyTitle}</h2>
+        <h2 className="mb-4 pr-10 text-lg font-semibold text-ovy-navy">{readOnlyTitle}</h2>
       )}
 
       <div className="flex gap-2">
         <button
           type="button"
           onClick={() => switchVersion("organized")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+          className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
             version === "organized"
-              ? "bg-neutral-900 text-white"
-              : "bg-neutral-100 text-neutral-600"
+              ? "bg-ovy-navy text-white"
+              : "bg-ovy-surface text-neutral-600"
           }`}
         >
           Organizada
@@ -136,10 +136,10 @@ export function TranscriptionEditor({
         <button
           type="button"
           onClick={() => switchVersion("faithful")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+          className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
             version === "faithful"
-              ? "bg-neutral-900 text-white"
-              : "bg-neutral-100 text-neutral-600"
+              ? "bg-ovy-navy text-white"
+              : "bg-ovy-surface text-neutral-600"
           }`}
         >
           Fiel
@@ -151,14 +151,14 @@ export function TranscriptionEditor({
         value={text}
         onChange={(event) => setText(event.target.value)}
         rows={14}
-        className="mt-4 w-full resize-none rounded-xl border border-neutral-200 p-4 text-sm leading-relaxed outline-none focus:border-neutral-900"
+        className="mt-4 w-full resize-none rounded-xl border border-neutral-200 p-4 text-sm leading-relaxed outline-none focus:border-ovy-violet-light"
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={copyToClipboard}
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-50"
+          className="inline-flex items-center gap-2 rounded-full border border-ovy-violet-light/50 px-4 py-2 text-sm font-medium text-ovy-navy hover:bg-violet-50"
         >
           <Copy className="h-4 w-4" />
           Copiar tudo
@@ -166,7 +166,7 @@ export function TranscriptionEditor({
         <button
           type="button"
           onClick={copySelectionToClipboard}
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-50"
+          className="inline-flex items-center gap-2 rounded-full border border-ovy-violet-light/50 px-4 py-2 text-sm font-medium text-ovy-navy hover:bg-violet-50"
         >
           <ClipboardCopy className="h-4 w-4" />
           Copiar seleção
@@ -175,7 +175,7 @@ export function TranscriptionEditor({
           type="button"
           onClick={save}
           disabled={isSaving}
-          className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-50"
+          className="ovy-btn-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium disabled:opacity-50"
         >
           <Save className="h-4 w-4" />
           {isSaving ? "Salvando…" : "Salvar"}
@@ -183,7 +183,7 @@ export function TranscriptionEditor({
         <button
           type="button"
           onClick={() => exportAs("pdf")}
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-50"
+          className="inline-flex items-center gap-2 rounded-full border border-ovy-violet-light/50 px-4 py-2 text-sm font-medium text-ovy-navy hover:bg-violet-50"
         >
           <FileDown className="h-4 w-4" />
           PDF
@@ -191,7 +191,7 @@ export function TranscriptionEditor({
         <button
           type="button"
           onClick={() => exportAs("docx")}
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-50"
+          className="inline-flex items-center gap-2 rounded-full border border-ovy-violet-light/50 px-4 py-2 text-sm font-medium text-ovy-navy hover:bg-violet-50"
         >
           <FileDown className="h-4 w-4" />
           Word

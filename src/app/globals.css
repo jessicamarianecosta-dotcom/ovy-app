@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f7f7fb;
   --foreground: #171717;
   --color-ovy-navy: #111b36;
+  --color-ovy-navy-2: #0b1326;
   --color-ovy-surface: #f7f7fb;
+  --color-ovy-violet: #7c3aed;
+  --color-ovy-violet-light: #a78bfa;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ovy-navy: var(--color-ovy-navy);
+  --color-ovy-navy-2: var(--color-ovy-navy-2);
   --color-ovy-surface: var(--color-ovy-surface);
+  --color-ovy-violet: var(--color-ovy-violet);
+  --color-ovy-violet-light: var(--color-ovy-violet-light);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
@@ -19,6 +25,37 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* ---------------------------------------------------------------------
+   Painel do app (dashboard) — mesma identidade visual da landing page
+   ("Ovy — Pare de ouvir áudio do WhatsApp"): navy + violeta, cantos bem
+   arredondados, botões em pílula, cards flutuantes sobre fundo --surface.
+   Classes utilitárias pequenas reaproveitadas pelas telas do painel. --- */
+.ovy-btn-primary {
+  background: var(--color-ovy-violet);
+  color: #fff;
+  box-shadow: 0 8px 24px -8px rgba(124, 58, 237, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.ovy-btn-primary:hover {
+  box-shadow: 0 10px 28px -6px rgba(124, 58, 237, 0.75);
+  transform: translateY(-1px);
+}
+.ovy-card {
+  background: #fff;
+  border: 1px solid #ececf3;
+  border-radius: 20px;
+}
+.ovy-card-dark {
+  background: linear-gradient(160deg, #1a2244, #141a33);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 20px;
+  color: #fff;
+}
+.ovy-chip {
+  background: #ede9fe;
+  color: var(--color-ovy-violet);
 }
 
 @keyframes ovy-wave {

@@ -22,7 +22,7 @@ export default async function AdminPage() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="text-2xl font-semibold">Painel administrativo</h1>
+      <h1 className="text-2xl font-extrabold text-ovy-navy">Painel administrativo</h1>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <StatCard label="Usuários" value={totalUsers} />
@@ -30,8 +30,8 @@ export default async function AdminPage() {
         <StatCard label="Minutos usados (ciclo)" value={minutesThisCycle} />
       </div>
 
-      <div className="mt-8 rounded-2xl border border-neutral-200 bg-white p-6">
-        <h2 className="text-lg font-semibold">Minutos e preço dos planos</h2>
+      <div className="ovy-card mt-8 p-6">
+        <h2 className="text-lg font-semibold text-ovy-navy">Minutos e preço dos planos</h2>
         <p className="mt-1 text-sm text-neutral-500">
           Mudar o preço do Pro cria um novo Price no Stripe automaticamente — quem já é
           assinante continua no valor antigo, só os próximos checkouts usam o novo.
@@ -45,7 +45,7 @@ export default async function AdminPage() {
               defaultValue={settings.freePlanMinutes}
               min={1}
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2"
+              className="mt-1 w-full rounded-lg border border-ovy-violet-light/50 px-3 py-2 focus:border-ovy-violet outline-none"
             />
           </label>
           <label className="text-sm">
@@ -56,7 +56,7 @@ export default async function AdminPage() {
               defaultValue={settings.proPlanMinutes}
               min={1}
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2"
+              className="mt-1 w-full rounded-lg border border-ovy-violet-light/50 px-3 py-2 focus:border-ovy-violet outline-none"
             />
           </label>
           <label className="text-sm">
@@ -68,13 +68,13 @@ export default async function AdminPage() {
               min={1}
               step="0.01"
               required
-              className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2"
+              className="mt-1 w-full rounded-lg border border-ovy-violet-light/50 px-3 py-2 focus:border-ovy-violet outline-none"
             />
           </label>
           <div className="sm:col-span-3">
             <button
               type="submit"
-              className="rounded-lg bg-ovy-navy px-4 py-2 text-sm font-medium text-white"
+              className="ovy-btn-primary rounded-lg px-4 py-2 text-sm font-medium"
             >
               Salvar
             </button>
@@ -82,7 +82,7 @@ export default async function AdminPage() {
         </form>
       </div>
 
-      <div className="mt-8 overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+      <div className="ovy-card mt-8 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-neutral-200 text-neutral-500">
             <tr>
@@ -104,7 +104,7 @@ export default async function AdminPage() {
                 <td className="px-4 py-3">{u.createdAt.toLocaleDateString("pt-BR")}</td>
                 <td className="px-4 py-3">
                   <form action={setUserPlan.bind(null, u.id, u.plan === "pro" ? "free" : "pro")}>
-                    <button type="submit" className="text-xs font-medium text-ovy-navy underline">
+                    <button type="submit" className="text-xs font-medium text-ovy-violet underline">
                       {u.plan === "pro" ? "Tornar Free" : "Liberar Pro (grátis)"}
                     </button>
                   </form>
@@ -120,9 +120,9 @@ export default async function AdminPage() {
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-5">
+    <div className="ovy-card p-5">
       <p className="text-sm text-neutral-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold">{value}</p>
+      <p className="mt-1 text-2xl font-extrabold text-ovy-navy">{value}</p>
     </div>
   );
 }

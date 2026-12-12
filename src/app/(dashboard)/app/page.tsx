@@ -13,15 +13,15 @@ export default async function AppPage({ searchParams }: PageProps<"/app">) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-semibold">Nova transcrição</h1>
+      <h1 className="text-2xl font-extrabold text-ovy-navy">Nova transcrição</h1>
       <p className="mt-1 text-sm text-neutral-500">
-        Você tem <strong>{minutesLeft} min</strong> disponíveis neste ciclo.
+        Você tem <strong className="text-ovy-navy">{minutesLeft} min</strong> disponíveis neste ciclo.
       </p>
       <Link
         href="/comecar"
-        className="mt-4 flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-600 hover:bg-neutral-50"
+        className="ovy-card mt-4 flex items-center gap-2 px-4 py-3 text-sm text-neutral-600 transition hover:border-ovy-violet-light hover:bg-violet-50/60"
       >
-        <BookOpen className="h-4 w-4 flex-none text-neutral-400" />
+        <BookOpen className="h-4 w-4 flex-none text-ovy-violet" />
         Primeira vez por aqui? Veja o passo a passo pra conectar o WhatsApp Web ou o celular.
       </Link>
       {erro && (
