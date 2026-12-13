@@ -4,6 +4,7 @@ import { Mic, History, CreditCard, Settings, ShieldCheck, LogOut, BookOpen } fro
 import { getCurrentUser } from "@/lib/current-user";
 import { FloatingRecordButton } from "@/components/floating-record-button";
 import { InstallAppBanner } from "@/components/install-app-banner";
+import { PwaRegister } from "@/components/pwa-register";
 import { OvyLogo } from "@/components/ovy-logo";
 import { MobileNav } from "@/components/mobile-nav";
 import { signOutAction } from "./actions";
@@ -73,6 +74,7 @@ export default async function DashboardLayout({
         <main className="flex-1 bg-ovy-surface p-4 sm:p-8">{children}</main>
       </div>
       <FloatingRecordButton />
+      <PwaRegister />
     </div>
   );
 }
