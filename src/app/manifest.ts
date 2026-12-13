@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+import { isChristmasTheme } from "@/lib/seasonal-icon-theme";
 
 export default function manifest(): MetadataRoute.Manifest {
+  const suf = isChristmasTheme() ? "-christmas" : "";
+
   return {
     name: "Ovy — Sua voz em texto",
     short_name: "Ovy",
@@ -15,19 +18,19 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "pt-BR",
     icons: [
       {
-        src: "/icons/icon-192.png",
+        src: `/icons/icon-192${suf}.png`,
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-512.png",
+        src: `/icons/icon-512${suf}.png`,
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-512-maskable.png",
+        src: `/icons/icon-512-maskable${suf}.png`,
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",

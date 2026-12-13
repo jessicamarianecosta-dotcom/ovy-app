@@ -17,7 +17,7 @@
       "48": "icons/icon48.png"
     }
   },
-  "permissions": ["storage", "tabCapture", "offscreen"],
+  "permissions": ["storage", "tabCapture", "offscreen", "alarms"],
   "host_permissions": ["https://ovy-app.vercel.app/*"],
   "web_accessible_resources": [
     {
