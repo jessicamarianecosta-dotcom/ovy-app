@@ -318,6 +318,21 @@
     return withId ? withId.getAttribute("data-id") : null;
   }
 
+  // Verifica se o ponto central da bolha está mesmo visível (não escondido
+  // atrás de outra coisa). Usa elementFromPoint em vez de tentar adivinhar
+  // seletores do visualizador de mídia do WhatsApp (que podem mudar) — se o
+  // elemento mais no topo naquele ponto não é a própria bolha (nem um filho
+  // dela, nem nosso próprio botão/caixa de resultado), tem algo em tela
+  // cheia por cima.
+  function isBubbleCovered(rect, bubble, ownEls) {
+    const x = Math.min(Math.max(rect.left + rect.width / 2, 0), window.innerWidth - 1);
+    const y = Math.min(Math.max(rect.top + rect.height / 2, 0), window.innerHeight - 1);
+    const topEl = document.elementFromPoint(x, y);
+    if (!topEl) return false;
+    if (ownEls.some((el) => el === topEl || el.contains(topEl))) return false;
+    return topEl !== bubble && !bubble.contains(topEl);
+  }
+
   function attachButtonUnsafe(playButton) {
     // A logo precisa ficar SEMPRE por cima de qualquer mensagem (inclusive
     // as que vêm depois, mais abaixo na conversa). Anexada como filha da
@@ -382,12 +397,16 @@
         return;
       }
       const rect = bubble.getBoundingClientRect();
-      if (!rect.width || !rect.height) {
+      if (!rect.width || !rect.height || isBubbleCovered(rect, bubble, [button, resultEl])) {
         // Tamanho zero costuma significar que a lista virtualizada tirou
-        // esse nó de cena momentaneamente. Em vez de grudar a caixa no
-        // canto da tela com coordenadas erradas, só escondemos tudo até
-        // a próxima varredura decidir se ele volta ou se é removido de
-        // verdade (acima).
+        // esse nó de cena momentaneamente. E se o WhatsApp abriu alguma
+        // coisa em tela cheia por cima da bolha (visualizador de PDF, de
+        // imagem, de vídeo etc.), a bolha continua no DOM com o mesmo
+        // tamanho de sempre — sem checar oclusão, nosso botão (que usa um
+        // z-index altíssimo de propósito, pra ficar sempre acima das
+        // mensagens) ficaria flutuando por cima dessa tela cheia também.
+        // Em ambos os casos, só escondemos tudo até a próxima varredura
+        // decidir se ele volta ou se é removido de verdade (acima).
         button.style.display = "none";
         resultEl.style.display = "none";
         return;
