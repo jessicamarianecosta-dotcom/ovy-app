@@ -5,13 +5,14 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { requireUser } from "@/lib/current-user";
+import { isAdminEmail } from "@/lib/admin";
 import { startOfNextMonth } from "@/lib/billing-cycle";
 import { getSettings, updateSettings } from "@/lib/settings";
 import { getStripe, PRO_PLAN_STRIPE_PRODUCT_ID } from "@/lib/stripe";
 
 export async function setUserPlan(userId: string, plan: "free" | "pro") {
   const admin = await requireUser();
-  if (!admin.isAdmin) throw new Error("Não autorizado.");
+  if (!isAdminEmail(admin.email)) throw new Error("Não autorizado.");
 
   await db
     .update(users)
@@ -28,7 +29,7 @@ export async function setUserPlan(userId: string, plan: "free" | "pro") {
 
 export async function updatePlanSettings(formData: FormData) {
   const admin = await requireUser();
-  if (!admin.isAdmin) throw new Error("Não autorizado.");
+  if (!isAdminEmail(admin.email)) throw new Error("Não autorizado.");
 
   const freePlanMinutes = Number(formData.get("freePlanMinutes"));
   const proPlanMinutes = Number(formData.get("proPlanMinutes"));
