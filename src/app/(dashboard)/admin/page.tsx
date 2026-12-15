@@ -1,6 +1,7 @@
 import { desc } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/current-user";
+import { isAdminEmail } from "@/lib/admin";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { getSettings } from "@/lib/settings";
@@ -8,7 +9,7 @@ import { setUserPlan, updatePlanSettings } from "./actions";
 
 export default async function AdminPage() {
   const user = await requireUser();
-  if (!user.isAdmin) notFound();
+  if (!isAdminEmail(user.email)) notFound();
 
   const allUsers = await db.query.users.findMany({
     orderBy: [desc(users.createdAt)],

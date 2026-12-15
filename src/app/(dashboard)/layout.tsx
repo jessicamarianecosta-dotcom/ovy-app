@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Mic, History, CreditCard, Settings, ShieldCheck, LogOut, BookOpen } from "lucide-react";
 import { getCurrentUser } from "@/lib/current-user";
+import { isAdminEmail } from "@/lib/admin";
 import { FloatingRecordButton } from "@/components/floating-record-button";
 import { InstallAppBanner } from "@/components/install-app-banner";
 import { PwaRegister } from "@/components/pwa-register";
@@ -24,6 +25,7 @@ export default async function DashboardLayout({
 }) {
   const user = await getCurrentUser();
   if (!user) redirect("/entrar");
+  const userIsAdmin = isAdminEmail(user.email);
 
   return (
     <div className="flex flex-1 bg-ovy-surface">
@@ -42,7 +44,7 @@ export default async function DashboardLayout({
               {label}
             </Link>
           ))}
-          {user.isAdmin && (
+          {userIsAdmin && (
             <Link
               href="/admin"
               className="flex items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
@@ -68,7 +70,7 @@ export default async function DashboardLayout({
           <Link href="/app" className="flex items-center">
             <OvyLogo textClassName="text-white" barClassName="bg-gradient-to-b from-white/60 to-ovy-violet-light" />
           </Link>
-          <MobileNav isAdmin={user.isAdmin} onSignOut={signOutAction} />
+          <MobileNav isAdmin={userIsAdmin} onSignOut={signOutAction} />
         </header>
         <InstallAppBanner />
         <main className="flex-1 bg-ovy-surface p-4 sm:p-8">{children}</main>
